@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETKO Solution - Enterprise IT & Digital Transformation Partner for Thailand</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-navy: #0F1E3A;
+            --deep-navy: #132B50;
+            --corporate-green: #1FA67A;
+            --soft-green: #35C18D;
+            --light-gray: #F4F6F9;
+            --white: #FFFFFF;
+            --dark-green: #0a3d2d;
+            --darker-green: #062d1f;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--primary-navy);
+            background: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-navy);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-navy);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--primary-navy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--corporate-green);
+        }
+        
+        .nav-cta {
+            background: var(--corporate-green);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .nav-cta:hover {
+            background: var(--soft-green);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--darker-green) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: 72px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        
+        .hero-extended {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            opacity: 0.8;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: var(--corporate-green);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: var(--soft-green);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 32px;
+            border: 2px solid white;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-navy);
+        }
+        
+        /* Statistics Section */
+        .statistics {
+            background: var(--dark-green);
+            color: white;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--soft-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Organizations Section */
+        .organizations {
+            background: var(--white);
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-navy);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .logo-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid rgba(15, 30, 58, 0.08);
+        }
+        
+        .logo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-color: var(--corporate-green);
+        }
+        
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-navy);
+            border-radius: 12px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .logo-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-navy);
+        }
+        
+        .logo-industry {
+            color: var(--corporate-green);
+            font-weight: 500;
+        }
+        
+        /* Capabilities Section */
+        .capabilities {
+            background: var(--light-gray);
+            padding: 80px 0;
+        }
+        
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        
+        .capability-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+            border: 1px solid rgba(15, 30, 58, 0.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .capability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-color: var(--corporate-green);
+        }
+        
+        .capability-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--corporate-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .capability-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-navy);
+        }
+        
+        .capability-description {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        /* Why NETKO Section */
+        .why-netko {
+            background: var(--dark-green);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .why-netko .section-title {
+            color: white;
+        }
+        
+        .why-netko .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .benefit-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--corporate-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        
+        .benefit-content h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        
+        .benefit-content p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: var(--corporate-green);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-cta {
+            background: white;
+            color: var(--corporate-green);
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Contact Form Section */
+        .contact-form {
+            background: var(--white);
+            padding: 80px 0;
+        }
+        
+        .contact-form .section-title {
+            color: var(--primary-navy);
+        }
+        
+        .contact-form .section-subtitle {
+            color: #64748b;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-navy);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--corporate-green);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: var(--corporate-green);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background: var(--soft-green);
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background: var(--light-gray);
+            padding: 80px 0;
+        }
+        
+        .faq .section-title {
+            color: var(--primary-navy);
+        }
+        
+        .faq .section-subtitle {
+            color: #64748b;
+        }
+        
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-navy);
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: var(--light-gray);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--corporate-green);
+            color: white;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--corporate-green);
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-column a:hover {
+            color: var(--corporate-green);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary,
+            .btn-secondary,
+            .btn-cta {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">N</div>
+                <span>NETKO</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#clients">Clients</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-cta">Request Consultation</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Enterprise IT & Digital Transformation Partner for Thailand</h1>
+                
+                <p class="hero-description">
+                    NETKO delivers structured IT Outsourcing, Enterprise Software Development, 
+                    Secure System Integration, Digital Platforms, and AI-Enabled Solutions 
+                    engineered to support mission-critical operations and sustainable business transformation.
+                </p>
+                
+                <p class="hero-extended">
+                    We partner with organizations across Thailand to modernize technology ecosystems, 
+                    strengthen governance frameworks, optimize operational efficiency, and enable 
+                    scalable digital growth through enterprise-grade architecture and disciplined execution.
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary">Request Consultation</button>
+                    <button class="btn-secondary">Explore Our Services</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.2%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Expert Team</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizations Section -->
+    <section class="organizations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Organizations We Support</h2>
+                <p class="section-subtitle">
+                    Supporting enterprise IT operations across regulated and operational industries in Thailand.
+                </p>
+            </div>
+            
+            <div class="logo-grid">
+                <div class="logo-card">
+                    <div class="logo-placeholder">BG</div>
+                    <h3 class="logo-name">B.GRIMM PHARMA</h3>
+                    <p class="logo-industry">Pharmaceutical</p>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-placeholder">UN</div>
+                    <h3 class="logo-name">UNISON</h3>
+                    <p class="logo-industry">Technology</p>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-placeholder">FC</div>
+                    <h3 class="logo-name">F.C.P</h3>
+                    <p class="logo-industry">Consulting</p>
+                </div>
+                <div class="logo-card">
+                    <div class="logo-placeholder">AR</div>
+                    <h3 class="logo-name">All Research</h3>
+                    <p class="logo-industry">Research</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Core Capabilities</h2>
+                <p class="section-subtitle">
+                    Enterprise IT solutions designed for business transformation and growth.
+                </p>
+            </div>
+            
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">🏢</div>
+                    <h3 class="capability-title">Enterprise IT Outsourcing</h3>
+                    <p class="capability-description">
+                        Dedicated development teams, SAP & integration specialists, long-term technical support.
+                    </p>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">🤖</div>
+                    <h3 class="capability-title">Digital Platform & AI Development</h3>
+                    <p class="capability-description">
+                        Enterprise web systems, workflow automation, AI-enabled decision support.
+                    </p>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">☁️</div>
+                    <h3 class="capability-title">System Integration & Cloud</h3>
+                    <p class="capability-description">
+                        Secure infrastructure, scalable architecture, structured deployment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why NETKO Section -->
+    <section class="why-netko">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why NETKO</h2>
+                <p class="section-subtitle">
+                    The advantages that make us the ideal IT partner for your enterprise transformation.
+                </p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="check-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Structured Delivery Governance</h3>
+                        <p>
+                            Systematic project management and delivery control following governance principles
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="check-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Compliance-Aware Execution</h3>
+                        <p>
+                            Operations that consider regulations, standards, and compliance requirements
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="check-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Thailand-Focused Operational Understanding</h3>
+                        <p>
+                            Deep understanding of Thai business context and operational landscape
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="check-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Long-Term Partnership Approach</h3>
+                        <p>
+                            Sustainable value creation through long-term partnership mindset
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="check-icon">✓</div>
+                    <div class="benefit-content">
+                        <h3>Scalable & Secure Architecture Design</h3>
+                        <p>
+                            Enterprise-level system architecture that supports growth and ensures security
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Looking for a reliable enterprise IT partner in Thailand?</h2>
+            <p>Let's discuss your current challenges and future roadmap.</p>
+            <button class="btn-cta">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">
+                    Ready to transform your business? Send us a message and we'll get back to you within 24 hours.
+                </p>
+            </div>
+            
+            <div class="form-container">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project or challenges..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">
+                    Common questions about our services and process
+                </p>
+            </div>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What types of IT services do you offer?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer comprehensive IT services including enterprise software development, IT outsourcing, system integration, cloud solutions, AI development, and technical support. Our solutions are tailored for enterprise-level operations.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does a typical project take?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Project timelines vary depending on complexity and scope. A typical enterprise software project takes 3-6 months, while smaller projects may be completed in 4-8 weeks. We provide detailed timelines during consultation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you provide ongoing support after project completion?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer comprehensive post-launch support including maintenance, updates, security monitoring, and technical assistance. We have various support packages to fit different needs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What industries do you specialize in?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We work across various industries including pharmaceuticals, technology, consulting, research, manufacturing, and financial services. Our team has deep expertise in regulated industries.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do you ensure data security and compliance?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We follow industry best practices for security and compliance, including data encryption, access controls, regular security audits, and adherence to relevant regulations like GDPR and local Thai data protection laws.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>NETKO Solution</h4>
+                    <p>Enterprise IT & Digital Transformation Partner for Thailand</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">IT Outsourcing</a></li>
+                        <li><a href="#">Enterprise Software</a></li>
+                        <li><a href="#">System Integration</a></li>
+                        <li><a href="#">AI Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Clients</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 info@netko-solution.com</li>
+                        <li>📞 +66 2 123 4567</li>
+                        <li>📍 Bangkok, Thailand</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 NETKO Solution. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

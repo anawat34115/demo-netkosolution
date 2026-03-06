@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Services – NETKO Enterprise IT Partner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #0F1E3A;
+            --deep: #132B50;
+            --green: #1FA67A;
+            --soft: #35C18D;
+            --gray: #F4F6F9;
+            --t: .3s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: #fff;
+            overflow-x: hidden
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 100;
+            height: 68px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: transparent;
+            transition: background var(--t), backdrop-filter var(--t)
+        }
+
+        nav.scrolled {
+            background: rgba(15, 30, 58, .95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, .07)
+        }
+
+        .logo img {
+            height: 44px;
+            mix-blend-mode: screen;
+            filter: brightness(1.15)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, .6);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color var(--t)
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--soft)
+        }
+
+        .nav-btn {
+            border: 1.5px solid rgba(255, 255, 255, .3);
+            color: #fff;
+            padding: 8px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color var(--t), background var(--t)
+        }
+
+        .nav-btn:hover {
+            border-color: var(--soft);
+            background: rgba(53, 193, 141, .08)
+        }
+
+        /* HERO — split */
+        .page-hero {
+            min-height: 60vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-L {
+            background: linear-gradient(160deg, #06101e 0%, var(--navy) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 110px 5% 80px 6%;
+            position: relative;
+            z-index: 2
+        }
+
+        .hero-L::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, rgba(31, 166, 122, .4) 40%, rgba(31, 166, 122, .4) 60%, transparent)
+        }
+
+        .hero-R {
+            background: var(--deep);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 110px 5% 80px 5%;
+            position: relative;
+            overflow: hidden
+        }
+
+        .deco-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(31, 166, 122, .09)
+        }
+
+        .r1 {
+            width: 480px;
+            height: 480px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .r2 {
+            width: 320px;
+            height: 320px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .r3 {
+            width: 160px;
+            height: 160px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(31, 166, 122, .1);
+            border: 1px solid rgba(31, 166, 122, .25);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--soft);
+            margin-bottom: 28px
+        }
+
+        .page-eyebrow::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--soft);
+            animation: blink 2s infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .page-hero h1 {
+            font-size: clamp(30px, 3.8vw, 50px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px
+        }
+
+        .page-hero h1 em {
+            font-style: normal;
+            color: var(--soft)
+        }
+
+        .page-hero-sub {
+            font-size: 14.5px;
+            line-height: 1.78;
+            color: rgba(255, 255, 255, .55);
+            max-width: 420px
+        }
+
+        .rp-num-list {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 2;
+            width: 100%
+        }
+
+        .rp-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            cursor: default;
+            transition: background var(--t)
+        }
+
+        .rp-item:last-child {
+            border-bottom: none
+        }
+
+        .rp-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(31, 166, 122, .1);
+            border: 1px solid rgba(31, 166, 122, .15);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0
+        }
+
+        .rp-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .75)
+        }
+
+        .rp-sub {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 2px
+        }
+
+        /* SERVICE TABS */
+        .svc-tabs {
+            background: rgba(255, 255, 255, .03);
+            border-top: 1px solid rgba(255, 255, 255, .07);
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            position: sticky;
+            top: 68px;
+            z-index: 50;
+            backdrop-filter: blur(12px)
+        }
+
+        .svc-tabs-inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 6%;
+            display: flex;
+            overflow-x: auto
+        }
+
+        .svc-tab {
+            flex-shrink: 0;
+            padding: 18px 22px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .4);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: color var(--t), border-color var(--t);
+            white-space: nowrap
+        }
+
+        .svc-tab:hover {
+            color: rgba(255, 255, 255, .8)
+        }
+
+        .svc-tab.active {
+            color: var(--soft);
+            border-bottom-color: var(--soft)
+        }
+
+        /* SHARED */
+        section {
+            position: relative
+        }
+
+        .inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 92px 6%
+        }
+
+        .s-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 14px
+        }
+
+        .s-tag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--green);
+            border-radius: 2px
+        }
+
+        h2 {
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px
+        }
+
+        .fu {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .65s ease, transform .65s ease
+        }
+
+        .fu.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .d1 {
+            transition-delay: .1s
+        }
+
+        .d2 {
+            transition-delay: .2s
+        }
+
+        .d3 {
+            transition-delay: .3s
+        }
+
+        .d4 {
+            transition-delay: .4s
+        }
+
+        /* SECTION BGs */
+        #svc1 {
+            background: var(--navy)
+        }
+
+        #svc2 {
+            background: linear-gradient(180deg, #0a1628 0%, var(--deep) 100%)
+        }
+
+        #svc2::before,
+        #svc3::before,
+        #svc4::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(53, 193, 141, .3), transparent)
+        }
+
+        #svc3 {
+            background: var(--navy)
+        }
+
+        #svc4 {
+            background: linear-gradient(180deg, #0a1628 0%, var(--deep) 100%)
+        }
+
+        .svc-intro {
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, .6);
+            max-width: 700px;
+            margin-bottom: 48px
+        }
+
+        .sub-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .sub-label::before {
+            content: '';
+            width: 16px;
+            height: 1.5px;
+            background: var(--green);
+            border-radius: 2px
+        }
+
+        /* SVC1 — 3-col cards + vertical cap list + 3-col lead */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 48px
+        }
+
+        .model-card {
+            background: rgba(255, 255, 255, .025);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            padding: 30px 24px;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            transition: all var(--t)
+        }
+
+        .mc-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--green), var(--soft));
+            border-radius: 0 0 4px 4px;
+            transition: height var(--t)
+        }
+
+        .model-card:hover {
+            border-color: rgba(53, 193, 141, .2);
+            background: rgba(31, 166, 122, .04);
+            transform: translateY(-4px)
+        }
+
+        .model-card:hover .mc-accent {
+            height: 100%
+        }
+
+        .model-icon {
+            font-size: 26px;
+            margin-bottom: 14px
+        }
+
+        .model-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px
+        }
+
+        .model-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, .5)
+        }
+
+        .cap-list {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 48px;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 14px;
+            overflow: hidden
+        }
+
+        .cap-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            transition: background var(--t)
+        }
+
+        .cap-item:last-child {
+            border-bottom: none
+        }
+
+        .cap-item:hover {
+            background: rgba(31, 166, 122, .04)
+        }
+
+        .cap-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--soft);
+            flex-shrink: 0
+        }
+
+        .cap-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .72)
+        }
+
+        .lead-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .lead-card {
+            background: rgba(255, 255, 255, .025);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 14px;
+            padding: 26px 22px;
+            transition: all var(--t)
+        }
+
+        .lead-card:hover {
+            border-color: rgba(53, 193, 141, .2);
+            background: rgba(31, 166, 122, .04)
+        }
+
+        .lead-role {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--soft);
+            margin-bottom: 7px
+        }
+
+        .lead-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 7px
+        }
+
+        .lead-desc {
+            font-size: 13px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, .5)
+        }
+
+        /* SVC2 — text + side caps panel */
+        .svc2-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: start
+        }
+
+        .svc2-desc {
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 18px
+        }
+
+        .cap2-list {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .cap2-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px 22px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            transition: background var(--t)
+        }
+
+        .cap2-item:last-child {
+            border-bottom: none
+        }
+
+        .cap2-item:hover {
+            background: rgba(31, 166, 122, .04)
+        }
+
+        .cap2-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: rgba(31, 166, 122, .1);
+            border: 1px solid rgba(31, 166, 122, .15);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            flex-shrink: 0
+        }
+
+        .cap2-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .7);
+            padding-top: 8px
+        }
+
+        /* SVC3 — 3-col AI cards with accent stripe + intro paragraph */
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 8px
+        }
+
+        .ai-card {
+            background: rgba(255, 255, 255, .025);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 18px;
+            padding: 30px 24px;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            transition: all var(--t)
+        }
+
+        .ai-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--green), var(--soft));
+            border-radius: 0 0 4px 4px;
+            transition: height var(--t)
+        }
+
+        .ai-card:hover {
+            border-color: rgba(53, 193, 141, .22);
+            background: rgba(31, 166, 122, .04);
+            transform: translateY(-4px)
+        }
+
+        .ai-card:hover .ai-accent {
+            height: 100%
+        }
+
+        .ai-icon {
+            font-size: 28px;
+            margin-bottom: 14px
+        }
+
+        .ai-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4
+        }
+
+        /* SVC4 — full-width numbered grid */
+        .cloud-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 8px
+        }
+
+        .cloud-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, .07);
+            border-right: 1px solid rgba(255, 255, 255, .07);
+            transition: background var(--t);
+            cursor: default
+        }
+
+        .cloud-item:hover {
+            background: rgba(31, 166, 122, .04)
+        }
+
+        .cloud-item:nth-child(even) {
+            border-right: none
+        }
+
+        .cloud-item:nth-last-child(1),
+        .cloud-item:nth-last-child(2) {
+            border-bottom: none
+        }
+
+        .cloud-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(31, 166, 122, .5);
+            flex-shrink: 0;
+            padding-top: 3px
+        }
+
+        .cloud-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, .72);
+            line-height: 1.5
+        }
+
+        /* CTA */
+        #cta {
+            background: linear-gradient(135deg, #07101d, var(--deep), #07101d);
+            overflow: hidden;
+            padding: 80px 6%;
+            text-align: center;
+            position: relative
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(31, 166, 122, .12), transparent 65%)
+        }
+
+        .cta-inner {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        #cta h2 {
+            font-size: clamp(22px, 2.5vw, 34px);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px
+        }
+
+        #cta p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, .5);
+            margin-bottom: 28px
+        }
+
+        .btn-p {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--green), var(--soft));
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 24px rgba(31, 166, 122, .35);
+            transition: transform var(--t), box-shadow var(--t)
+        }
+
+        .btn-p:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(31, 166, 122, .5)
+        }
+
+        footer {
+            background: #05090f;
+            padding: 50px 6% 22px;
+            border-top: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .ft {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 38px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            margin-bottom: 20px
+        }
+
+        .ft-desc {
+            font-size: 13px;
+            line-height: 1.75;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 14px
+        }
+
+        .ft-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .25);
+            margin-bottom: 14px
+        }
+
+        .ft-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .ft-links a {
+            color: rgba(255, 255, 255, .42);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color var(--t)
+        }
+
+        .ft-links a:hover {
+            color: var(--soft)
+        }
+
+        .fb {
+            display: flex;
+            justify-content: space-between
+        }
+
+        .fb p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .22)
+        }
+
+        .fb span {
+            color: var(--green)
+        }
+
+        @media(max-width:960px) {
+            .page-hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-R {
+                display: none
+            }
+
+            .model-grid,
+            .svc2-split,
+            .ai-grid,
+            .lead-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .cloud-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cloud-item {
+                border-right: none !important
+            }
+
+            .cloud-item:nth-last-child(2) {
+                border-bottom: 1px solid rgba(255, 255, 255, .07) !important
+            }
+
+            .ft {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .nav-links {
+                display: none
+            }
+
+            .model-grid,
+            .ai-grid,
+            .lead-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar">
+        <a href="index.html" class="logo"><img src="logo1.png" alt="NETKO" /></a>
+        <ul class="nav-links">
+            <li><a href="index.html#orgs">Clients</a></li>
+            <li><a href="services-3.html" class="active">Services</a></li>
+            <li><a href="about-3.html">About</a></li>
+        </ul>
+        <a href="#cta" class="nav-btn">Contact Us</a>
+    </nav>
+
+    <!-- HERO SPLIT -->
+    <section class="page-hero">
+        <div class="hero-L">
+            <div class="page-eyebrow">Our Services</div>
+            <h1>Enterprise Technology Built for <em>Mission-Critical Scale</em></h1>
+            <p class="page-hero-sub" style="margin-top:4px">Four integrated service pillars — designed for regulated
+                industries, complex operations, and long-term digital growth.</p>
+        </div>
+        <div class="hero-R">
+            <div class="deco-ring r1"></div>
+            <div class="deco-ring r2"></div>
+            <div class="deco-ring r3"></div>
+            <div class="rp-num-list">
+                <div class="rp-item">
+                    <div class="rp-icon">🏢</div>
+                    <div>
+                        <div class="rp-label">Enterprise IT Outsourcing</div>
+                        <div class="rp-sub">Dedicated, Augmentation & Project-Based</div>
+                    </div>
+                </div>
+                <div class="rp-item">
+                    <div class="rp-icon">💻</div>
+                    <div>
+                        <div class="rp-label">Enterprise Software Development</div>
+                        <div class="rp-sub">Custom Platforms, ERP & API Architecture</div>
+                    </div>
+                </div>
+                <div class="rp-item">
+                    <div class="rp-icon">🤖</div>
+                    <div>
+                        <div class="rp-label">Digital Platform & AI Solutions</div>
+                        <div class="rp-sub">Gen AI, ML & Predictive Analytics</div>
+                    </div>
+                </div>
+                <div class="rp-item">
+                    <div class="rp-icon">☁️</div>
+                    <div>
+                        <div class="rp-label">System Integration & Cloud</div>
+                        <div class="rp-sub">SAP, Multi-Cloud & Zero Trust Security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="svc-tabs">
+        <div class="svc-tabs-inner">
+            <a href="#svc1" class="svc-tab active">Enterprise IT Outsourcing</a>
+            <a href="#svc2" class="svc-tab">Enterprise Software Dev</a>
+            <a href="#svc3" class="svc-tab">Digital Platform & AI</a>
+            <a href="#svc4" class="svc-tab">System Integration & Cloud</a>
+        </div>
+    </div>
+
+    <!-- SVC 1 -->
+    <section id="svc1">
+        <div class="inner">
+            <div class="s-tag fu">Service 01</div>
+            <h2 class="fu">Enterprise IT Outsourcing</h2>
+            <p class="svc-intro fu d1">NETKO provides qualified technology professionals supported by structured
+                governance frameworks and disciplined delivery management — ensuring reliability, scalability, and
+                measurable business outcomes for mission-critical environments.</p>
+            <div class="sub-label fu">Service Models</div>
+            <div class="model-grid">
+                <div class="model-card fu d1">
+                    <div class="mc-accent"></div>
+                    <div class="model-icon">👥</div>
+                    <div class="model-title">Dedicated Team</div>
+                    <p class="model-desc">A fully embedded, governance-managed team aligned exclusively to your
+                        operations and technology roadmap.</p>
+                </div>
+                <div class="model-card fu d2">
+                    <div class="mc-accent"></div>
+                    <div class="model-icon">⚡</div>
+                    <div class="model-title">Staff Augmentation</div>
+                    <p class="model-desc">On-demand specialized talent integrated to accelerate delivery and fill
+                        critical skill gaps.</p>
+                </div>
+                <div class="model-card fu d3">
+                    <div class="mc-accent"></div>
+                    <div class="model-icon">📋</div>
+                    <div class="model-title">Full Project-Based Engagement</div>
+                    <p class="model-desc">End-to-end project ownership with defined scope, milestones, governance
+                        controls, and accountable delivery.</p>
+                </div>
+            </div>
+            <div class="sub-label fu">Capabilities & Key Roles</div>
+            <div class="cap-list">
+                <div class="cap-item fu d1">
+                    <div class="cap-dot"></div>
+                    <div class="cap-text">SAP Integration</div>
+                </div>
+                <div class="cap-item fu d2">
+                    <div class="cap-dot"></div>
+                    <div class="cap-text">Low-Code Development</div>
+                </div>
+                <div class="cap-item fu d1">
+                    <div class="cap-dot"></div>
+                    <div class="cap-text">Full-Stack Development (Front-end & Back-end)</div>
+                </div>
+                <div class="cap-item fu d2">
+                    <div class="cap-dot"></div>
+                    <div class="cap-text">Quality Assurance & Automation</div>
+                </div>
+                <div class="cap-item fu d1">
+                    <div class="cap-dot"></div>
+                    <div class="cap-text">System Analyst</div>
+                </div>
+            </div>
+            <div class="sub-label fu">Project & Delivery Leadership</div>
+            <div class="lead-grid">
+                <div class="lead-card fu d1">
+                    <div class="lead-role">PO</div>
+                    <div class="lead-name">Product Owner</div>
+                    <p class="lead-desc">Managing product vision, backlog prioritization, and stakeholder alignment.</p>
+                </div>
+                <div class="lead-card fu d2">
+                    <div class="lead-role">PM</div>
+                    <div class="lead-name">Project Manager</div>
+                    <p class="lead-desc">Overseeing scope, budget, timeline, risk, and governance compliance.</p>
+                </div>
+                <div class="lead-card fu d3">
+                    <div class="lead-role">TL</div>
+                    <div class="lead-name">Technical Lead</div>
+                    <p class="lead-desc">Leading technical architecture, code standards, and engineering best practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SVC 2 -->
+    <section id="svc2">
+        <div class="inner">
+            <div class="s-tag fu">Service 02</div>
+            <h2 class="fu">Enterprise Software Development</h2>
+            <div class="svc2-split">
+                <div>
+                    <p class="svc2-desc fu d1">NETKO delivers enterprise-grade software engineering designed to power
+                        mission-critical operations and long-term digital transformation.</p>
+                    <p class="svc2-desc fu d2">We architect and develop custom-built business platforms using scalable,
+                        modular, and cloud-native design principles — ensuring resilience, performance, security, and
+                        seamless integration across complex enterprise ecosystems.</p>
+                    <p class="svc2-desc fu d3">Our approach combines enterprise architecture strategy, disciplined
+                        engineering standards, and data-driven design to enable sustainable operational excellence.</p>
+                </div>
+                <div class="fu d2">
+                    <div class="sub-label">Core Capabilities</div>
+                    <div class="cap2-list">
+                        <div class="cap2-item">
+                            <div class="cap2-icon">🔄</div>
+                            <div class="cap2-text">Enterprise Workflow & Process Automation Systems</div>
+                        </div>
+                        <div class="cap2-item">
+                            <div class="cap2-icon">🏢</div>
+                            <div class="cap2-text">ERP / CRM Customization & Business Process Re-engineering</div>
+                        </div>
+                        <div class="cap2-item">
+                            <div class="cap2-icon">🔗</div>
+                            <div class="cap2-text">API Architecture & System Integration Frameworks</div>
+                        </div>
+                        <div class="cap2-item">
+                            <div class="cap2-icon">⚙️</div>
+                            <div class="cap2-text">Internal Enterprise Platforms & Digital Core Systems</div>
+                        </div>
+                        <div class="cap2-item">
+                            <div class="cap2-icon">☁️</div>
+                            <div class="cap2-text">Cloud-Native & Microservices-Based Development</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SVC 3 -->
+    <section id="svc3">
+        <div class="inner">
+            <div class="s-tag fu">Service 03</div>
+            <h2 class="fu">Digital Platform & AI Solutions</h2>
+            <p class="svc-intro fu d1">NETKO designs and deploys intelligent digital platforms that transform enterprise
+                operations through advanced AI, predictive analytics, and data-driven architecture. We integrate
+                Generative AI, machine learning frameworks, and intelligent automation into core business ecosystems —
+                enabling real-time insights, smarter decision-making, and scalable digital capabilities across complex
+                and regulated environments.</p>
+            <div class="sub-label fu">Strategic Capabilities</div>
+            <div class="ai-grid">
+                <div class="ai-card fu d1">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">🤖</div>
+                    <div class="ai-title">Generative AI & Large Language Model (LLM) Integration</div>
+                </div>
+                <div class="ai-card fu d2">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">📊</div>
+                    <div class="ai-title">Predictive Analytics & Data Intelligence Platforms</div>
+                </div>
+                <div class="ai-card fu d3">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">🎯</div>
+                    <div class="ai-title">Enterprise Decision Support & Optimization Systems</div>
+                </div>
+                <div class="ai-card fu d1">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">⚡</div>
+                    <div class="ai-title">AI-Driven Process Automation & Intelligent Workflows</div>
+                </div>
+                <div class="ai-card fu d2">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">🧠</div>
+                    <div class="ai-title">Machine Learning Architecture & Model Deployment Frameworks</div>
+                </div>
+                <div class="ai-card fu d3">
+                    <div class="ai-accent"></div>
+                    <div class="ai-icon">📈</div>
+                    <div class="ai-title">Real-Time Executive Dashboards & Performance Insights</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SVC 4 -->
+    <section id="svc4">
+        <div class="inner">
+            <div class="s-tag fu">Service 04</div>
+            <h2 class="fu">System Integration & Cloud Infrastructure</h2>
+            <p class="svc-intro fu d1">NETKO architects and modernizes enterprise technology ecosystems by integrating
+                core systems, cloud platforms, and security frameworks into a resilient, scalable, and future-ready
+                infrastructure foundation. Our approach focuses on long-term infrastructure sustainability,
+                security-by-design, and intelligent system orchestration to support digital transformation at scale.</p>
+            <div class="sub-label fu">Strategic Capabilities</div>
+            <div class="cloud-grid fu d1">
+                <div class="cloud-item">
+                    <div class="cloud-num">01</div>
+                    <div class="cloud-text">SAP Integration & Enterprise Core System Connectivity</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-num">02</div>
+                    <div class="cloud-text">Middleware & API-Oriented Architecture (SOA / Microservices)</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-num">03</div>
+                    <div class="cloud-text">Hybrid Cloud & Multi-Cloud Strategy Implementation</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-num">04</div>
+                    <div class="cloud-text">Cloud Migration & Infrastructure Modernization</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-num">05</div>
+                    <div class="cloud-text">Identity & Access Management (IAM) & Zero Trust Security Framework</div>
+                </div>
+                <div class="cloud-item">
+                    <div class="cloud-num">06</div>
+                    <div class="cloud-text">Enterprise Security Configuration & Compliance Alignment</div>
+                </div>
+                <div class="cloud-item" style="grid-column:1/-1;border-right:none">
+                    <div class="cloud-num">07</div>
+                    <div class="cloud-text">High-Availability & Disaster Recovery Architecture</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="cta-inner">
+            <h2 class="fu">Ready to Build Your Enterprise Technology Foundation?</h2>
+            <p class="fu d1">Partner with NETKO for governance-driven delivery, regional expertise, and long-term
+                enterprise value.</p>
+            <a href="mailto:contact@netko.co.th" class="btn-p fu d2">Talk to Our Team →</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="ft">
+            <div>
+                <a href="index.html" class="logo"><img src="logo1.png" alt="NETKO"
+                        style="height:44px;mix-blend-mode:screen;filter:brightness(1.15)" /></a>
+                <p class="ft-desc">Enterprise IT & Digital Transformation Partner for Thailand. Delivering structured,
+                    governance-aware technology solutions.</p>
+            </div>
+            <div>
+                <div class="ft-title">Services</div>
+                <ul class="ft-links">
+                    <li><a href="#svc1">Enterprise IT Outsourcing</a></li>
+                    <li><a href="#svc2">Enterprise Software Dev</a></li>
+                    <li><a href="#svc3">Digital Platform & AI</a></li>
+                    <li><a href="#svc4">System Integration & Cloud</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="ft-title">Company</div>
+                <ul class="ft-links">
+                    <li><a href="about-3.html">About NETKO</a></li>
+                    <li><a href="#">Our Clients</a></li>
+                    <li><a href="#cta">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fb">
+            <p>© 2025 <span>NETKO</span>. All rights reserved.</p>
+            <p>Bangkok, Thailand</p>
+        </div>
+    </footer>
+
+    <script>
+        const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: .12 });
+        document.querySelectorAll('.fu').forEach(e => io.observe(e));
+        const nb = document.getElementById('navbar');
+        window.addEventListener('scroll', () => nb.classList.toggle('scrolled', window.scrollY > 60));
+        const tabs = document.querySelectorAll('.svc-tab');
+        const sections = ['svc1', 'svc2', 'svc3', 'svc4'].map(id => document.getElementById(id));
+        window.addEventListener('scroll', () => {
+            let current = sections[0];
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s });
+            tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current.id));
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>NETKO – Design 2: Clean Light</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --navy: #0F1E3A;
+            --deep: #132B50;
+            --green: #1FA67A;
+            --soft: #35C18D;
+            --gray: #F4F6F9;
+            --white: #fff;
+            --dark-text: rgba(15, 30, 58, .7);
+            --t: .3s cubic-bezier(.4, 0, .2, 1)
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: var(--navy);
+            overflow-x: hidden
+        }
+
+        nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 100;
+            height: 68px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(15, 30, 58, .08)
+        }
+
+        .logo img {
+            height: 44px;
+            filter: drop-shadow(0 2px 6px rgba(15, 30, 58, .1))
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none
+        }
+
+        .nav-links a {
+            color: rgba(15, 30, 58, .55);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color var(--t)
+        }
+
+        .nav-links a:hover {
+            color: var(--green)
+        }
+
+        .nav-btn {
+            background: var(--navy);
+            color: #fff;
+            padding: 9px 22px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        #hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 100px 6% 60px;
+            gap: 60px;
+            background: #fff;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-shape {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background: linear-gradient(160deg, var(--gray) 0%, #e8eef6 100%);
+            clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+            z-index: 0
+        }
+
+        .hero-circle {
+            position: absolute;
+            top: 80px;
+            right: 8%;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(31, 166, 122, .14), transparent 65%);
+            z-index: 0
+        }
+
+        .hero-left,
+        .hero-right {
+            position: relative;
+            z-index: 2
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(31, 166, 122, .09);
+            border: 1px solid rgba(31, 166, 122, .2);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 24px
+        }
+
+        h1 {
+            font-size: clamp(32px, 4.2vw, 52px);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -2px;
+            color: var(--navy);
+            margin-bottom: 22px
+        }
+
+        h1 span {
+            color: var(--green)
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            line-height: 1.78;
+            color: var(--dark-text);
+            margin-bottom: 36px;
+            max-width: 500px
+        }
+
+        .ctas {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .btn-p {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--green), var(--soft));
+            color: #fff;
+            padding: 13px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 24px rgba(31, 166, 122, .3);
+            transition: transform var(--t), box-shadow var(--t)
+        }
+
+        .btn-p:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(31, 166, 122, .45)
+        }
+
+        .btn-s {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--navy);
+            padding: 13px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid rgba(15, 30, 58, .18);
+            transition: border-color var(--t), color var(--t), transform var(--t)
+        }
+
+        .btn-s:hover {
+            border-color: var(--green);
+            color: var(--green);
+            transform: translateY(-2px)
+        }
+
+        .hero-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 34px;
+            box-shadow: 0 20px 60px rgba(15, 30, 58, .12);
+            max-width: 360px;
+            width: 100%
+        }
+
+        .hc-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 18px
+        }
+
+        .hc-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(15, 30, 58, .07)
+        }
+
+        .hc-row:last-child {
+            border-bottom: none
+        }
+
+        .hc-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(31, 166, 122, .1), rgba(53, 193, 141, .06));
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            flex-shrink: 0
+        }
+
+        .hc-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        .hc-sub {
+            font-size: 11px;
+            color: rgba(15, 30, 58, .42);
+            margin-top: 2px
+        }
+
+        .stats-bar {
+            background: var(--navy);
+            padding: 26px 6%;
+            display: flex;
+            justify-content: center;
+            gap: 0
+        }
+
+        .sb-stat {
+            flex: 0 0 200px;
+            text-align: center;
+            padding: 0 36px
+        }
+
+        .sb-stat:not(:last-child) {
+            border-right: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .sb-n {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff
+        }
+
+        .sb-n span {
+            color: var(--soft)
+        }
+
+        .sb-l {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, .42);
+            margin-top: 4px
+        }
+
+        section {
+            position: relative
+        }
+
+        .inner {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 84px 6%
+        }
+
+        .s-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 12px
+        }
+
+        .s-tag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--green);
+            border-radius: 2px
+        }
+
+        h2 {
+            font-size: clamp(26px, 3vw, 38px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 44px
+        }
+
+        #orgs {
+            background: var(--gray)
+        }
+
+        .org-sub {
+            font-size: 14.5px;
+            color: rgba(15, 30, 58, .5);
+            margin-bottom: 38px
+        }
+
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 18px
+        }
+
+        .lc {
+            background: #fff;
+            border: 1px solid rgba(15, 30, 58, .08);
+            border-radius: 12px;
+            padding: 34px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: box-shadow var(--t), transform var(--t), border-color var(--t)
+        }
+
+        .lc:hover {
+            box-shadow: 0 12px 36px rgba(15, 30, 58, .1);
+            transform: translateY(-4px);
+            border-color: rgba(31, 166, 122, .2)
+        }
+
+        .li {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: 900;
+            color: #fff
+        }
+
+        .li.a {
+            background: linear-gradient(135deg, var(--navy), var(--green))
+        }
+
+        .li.b {
+            background: linear-gradient(135deg, var(--deep), var(--soft))
+        }
+
+        .li.c {
+            background: linear-gradient(135deg, var(--green), var(--soft))
+        }
+
+        .li.d {
+            background: linear-gradient(135deg, #0a2448, var(--green))
+        }
+
+        .ln {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            text-align: center
+        }
+
+        .ls {
+            font-size: 11px;
+            color: rgba(15, 30, 58, .4);
+            text-align: center
+        }
+
+        .org-note {
+            font-size: 12px;
+            color: rgba(15, 30, 58, .35)
+        }
+
+        #cap {
+            background: #fff
+        }
+
+        .cap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .cc {
+            border: 1.5px solid rgba(15, 30, 58, .09);
+            border-radius: 16px;
+            padding: 34px 26px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color var(--t), box-shadow var(--t), transform var(--t)
+        }
+
+        .cc-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--soft));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--t)
+        }
+
+        .cc:hover {
+            border-color: rgba(31, 166, 122, .25);
+            box-shadow: 0 12px 36px rgba(15, 30, 58, .07);
+            transform: translateY(-4px)
+        }
+
+        .cc:hover .cc-bar {
+            transform: scaleX(1)
+        }
+
+        .cc-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(31, 166, 122, .5);
+            margin-bottom: 16px
+        }
+
+        .cc-icon {
+            width: 46px;
+            height: 46px;
+            background: rgba(31, 166, 122, .08);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(31, 166, 122, .12)
+        }
+
+        .cc-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 9px;
+            line-height: 1.3
+        }
+
+        .cc-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--dark-text);
+            margin-bottom: 16px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .tag {
+            font-size: 11px;
+            color: var(--green);
+            background: rgba(31, 166, 122, .07);
+            border: 1px solid rgba(31, 166, 122, .14);
+            padding: 3px 9px;
+            border-radius: 100px;
+            font-weight: 500
+        }
+
+        #why {
+            background: var(--gray)
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start
+        }
+
+        .why-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--dark-text);
+            margin-bottom: 30px
+        }
+
+        .checks {
+            display: flex;
+            flex-direction: column
+        }
+
+        .ci {
+            display: flex;
+            gap: 13px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(15, 30, 58, .08);
+            align-items: center
+        }
+
+        .ci:last-child {
+            border-bottom: none
+        }
+
+        .ck {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--green), var(--soft));
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0
+        }
+
+        .ck svg {
+            width: 12px;
+            height: 12px
+        }
+
+        .ci-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        .why-right-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-top: 48px
+        }
+
+        .wc {
+            background: #fff;
+            border-radius: 13px;
+            padding: 26px;
+            border: 1.5px solid rgba(15, 30, 58, .08);
+            transition: border-color var(--t), box-shadow var(--t)
+        }
+
+        .wc:hover {
+            border-color: rgba(31, 166, 122, .2);
+            box-shadow: 0 8px 24px rgba(15, 30, 58, .06)
+        }
+
+        .wc-n {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--navy)
+        }
+
+        .wc-n span {
+            color: var(--green)
+        }
+
+        .wc-d {
+            font-size: 12px;
+            color: rgba(15, 30, 58, .5);
+            margin-top: 3px
+        }
+
+        #cta {
+            background: var(--navy);
+            overflow: hidden
+        }
+
+        #cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 80% at 50% 50%, rgba(31, 166, 122, .12), transparent 70%)
+        }
+
+        .cta-inner {
+            position: relative;
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 84px 5%
+        }
+
+        .cta-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--soft);
+            margin-bottom: 14px
+        }
+
+        .cta-inner h2 {
+            font-size: clamp(26px, 3.5vw, 42px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #fff;
+            margin-bottom: 13px
+        }
+
+        .cta-inner p {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, .5);
+            margin-bottom: 34px
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center
+        }
+
+        .btn-s-inv {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: #fff;
+            padding: 13px 30px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid rgba(255, 255, 255, .2);
+            transition: border-color var(--t), transform var(--t)
+        }
+
+        .btn-s-inv:hover {
+            border-color: var(--soft);
+            transform: translateY(-2px)
+        }
+
+        footer {
+            background: var(--gray);
+            padding: 50px 6% 22px;
+            border-top: 1px solid rgba(15, 30, 58, .08)
+        }
+
+        .ft {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 38px;
+            border-bottom: 1px solid rgba(15, 30, 58, .08);
+            margin-bottom: 20px
+        }
+
+        .ft-desc {
+            font-size: 13px;
+            line-height: 1.75;
+            color: rgba(15, 30, 58, .44);
+            margin-top: 14px
+        }
+
+        .ft-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(15, 30, 58, .32);
+            margin-bottom: 14px
+        }
+
+        .ft-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .ft-links a {
+            color: rgba(15, 30, 58, .48);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color var(--t)
+        }
+
+        .ft-links a:hover {
+            color: var(--green)
+        }
+
+        .fb {
+            display: flex;
+            justify-content: space-between
+        }
+
+        .fb p {
+            font-size: 11px;
+            color: rgba(15, 30, 58, .32)
+        }
+
+        .fb span {
+            color: var(--green)
+        }
+
+        .fu {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .fu.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .d1 {
+            transition-delay: .1s
+        }
+
+        .d2 {
+            transition-delay: .2s
+        }
+
+        .d3 {
+            transition-delay: .3s
+        }
+
+        @media(max-width:900px) {
+            #hero {
+                grid-template-columns: 1fr
+            }
+
+            .hero-right {
+                display: none
+            }
+
+            .hero-shape,
+            .hero-circle {
+                display: none
+            }
+
+            .logo-grid,
+            .cap-grid,
+            .why-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .ft {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .nav-links {
+                display: none
+            }
+
+            .logo-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stats-bar {
+                flex-wrap: wrap
+            }
+
+            .sb-stat {
+                flex: 0 0 50%;
+                border-right: none !important;
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+                padding: 14px
+            }
+
+            .cap-grid {
+                grid-template-columns: 1fr
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="logo"><img src="logo1.png" alt="NETKO" /></a>
+        <ul class="nav-links">
+            <li><a href="#orgs">Clients</a></li>
+            <li><a href="#cap">Services</a></li>
+            <li><a href="#why">Why Us</a></li>
+        </ul>
+        <a href="#cta" class="nav-btn">Contact Us</a>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-shape"></div>
+        <div class="hero-circle"></div>
+        <div class="hero-left">
+            <div class="hero-tag">Enterprise IT Partner · Thailand</div>
+            <h1>Enterprise IT &amp;<br /><span>Digital Transformation</span><br />Partner for Thailand</h1>
+            <p class="hero-sub">NETKO delivers structured IT Outsourcing, Enterprise Software Development, Secure System
+                Integration, Digital Platforms, and AI-Enabled Solutions engineered to support mission-critical
+                operations.</p>
+            <div class="ctas">
+                <a href="#cta" class="btn-p">Request Consultation →</a>
+                <a href="#cap" class="btn-s">Explore Our Services →</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="hc-label">Core Services</div>
+                <div class="hc-row">
+                    <div class="hc-icon">🖥️</div>
+                    <div>
+                        <div class="hc-text">Enterprise IT Outsourcing</div>
+                        <div class="hc-sub">Dedicated teams · SAP Integration</div>
+                    </div>
+                </div>
+                <div class="hc-row">
+                    <div class="hc-icon">🤖</div>
+                    <div>
+                        <div class="hc-text">Digital Platform &amp; AI</div>
+                        <div class="hc-sub">Workflow Automation · AI Support</div>
+                    </div>
+                </div>
+                <div class="hc-row">
+                    <div class="hc-icon">☁️</div>
+                    <div>
+                        <div class="hc-text">System Integration &amp; Cloud</div>
+                        <div class="hc-sub">Secure Infra · Scalable Arch</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="sb-stat">
+            <div class="sb-n">10<span>+</span></div>
+            <div class="sb-l">Years Enterprise IT Experience</div>
+        </div>
+        <div class="sb-stat">
+            <div class="sb-n">50<span>+</span></div>
+            <div class="sb-l">Enterprise Projects Delivered</div>
+        </div>
+        <div class="sb-stat">
+            <div class="sb-n">4</div>
+            <div class="sb-l">Industries Served in Thailand</div>
+        </div>
+    </div>
+
+    <section id="orgs">
+        <div class="inner">
+            <div class="s-tag">Trusted Partners</div>
+            <h2 class="fu">Organizations We Support</h2>
+            <p class="org-sub fu">Supporting enterprise IT operations across regulated and operational industries in
+                Thailand.</p>
+            <div class="logo-grid">
+                <div class="lc fu d1">
+                    <div class="li a">B</div>
+                    <div class="ln">B.GRIMM PHARMA</div>
+                    <div class="ls">Pharmaceutical</div>
+                </div>
+                <div class="lc fu d2">
+                    <div class="li b">U</div>
+                    <div class="ln">UNISON</div>
+                    <div class="ls">Enterprise</div>
+                </div>
+                <div class="lc fu d3">
+                    <div class="li c">F</div>
+                    <div class="ln">F.C.P</div>
+                    <div class="ls">Industrial</div>
+                </div>
+                <div class="lc fu d3">
+                    <div class="li d">AR</div>
+                    <div class="ln">All Research</div>
+                    <div class="ls">Research &amp; Analytics</div>
+                </div>
+            </div>
+            <p class="org-note fu">Selected engagements in Thailand.</p>
+        </div>
+    </section>
+
+    <section id="cap">
+        <div class="inner">
+            <div class="s-tag">What We Do</div>
+            <h2 class="fu">Our Core Capabilities</h2>
+            <div class="cap-grid">
+                <div class="cc fu d1">
+                    <div class="cc-bar"></div>
+                    <div class="cc-num">01</div>
+                    <div class="cc-icon">🖥️</div>
+                    <div class="cc-title">Enterprise IT Outsourcing</div>
+                    <p class="cc-desc">Dedicated development teams, SAP &amp; integration specialists, long-term
+                        technical support.</p>
+                    <div class="tags"><span class="tag">Dedicated Teams</span><span class="tag">SAP</span><span
+                            class="tag">Long-term Support</span></div>
+                </div>
+                <div class="cc fu d2">
+                    <div class="cc-bar"></div>
+                    <div class="cc-num">02</div>
+                    <div class="cc-icon">🤖</div>
+                    <div class="cc-title">Digital Platform &amp; AI Development</div>
+                    <p class="cc-desc">Enterprise web systems, workflow automation, AI-enabled decision support.</p>
+                    <div class="tags"><span class="tag">Web Systems</span><span class="tag">Workflow AI</span><span
+                            class="tag">Decision Support</span></div>
+                </div>
+                <div class="cc fu d3">
+                    <div class="cc-bar"></div>
+                    <div class="cc-num">03</div>
+                    <div class="cc-icon">☁️</div>
+                    <div class="cc-title">System Integration &amp; Cloud</div>
+                    <p class="cc-desc">Secure infrastructure, scalable architecture, structured deployment.</p>
+                    <div class="tags"><span class="tag">Secure Infra</span><span class="tag">Scalable Arch</span><span
+                            class="tag">Cloud Deploy</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why">
+        <div class="inner">
+            <div class="why-grid">
+                <div>
+                    <div class="s-tag">Why Choose Us</div>
+                    <h2 class="fu">Why NETKO</h2>
+                    <p class="why-desc fu">We go beyond technology delivery — we build governance-aware, scalable
+                        systems with an intimate understanding of Thailand's enterprise landscape.</p>
+                    <div class="checks">
+                        <div class="ci fu">
+                            <div class="ck"><svg viewBox="0 0 12 12" fill="none">
+                                    <polyline points="1,6 4.5,9.5 11,2.5" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="ci-text">Structured Delivery Governance</div>
+                        </div>
+                        <div class="ci fu d1">
+                            <div class="ck"><svg viewBox="0 0 12 12" fill="none">
+                                    <polyline points="1,6 4.5,9.5 11,2.5" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="ci-text">Compliance-Aware Execution</div>
+                        </div>
+                        <div class="ci fu d2">
+                            <div class="ck"><svg viewBox="0 0 12 12" fill="none">
+                                    <polyline points="1,6 4.5,9.5 11,2.5" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="ci-text">Thailand-Focused Operational Understanding</div>
+                        </div>
+                        <div class="ci fu d3">
+                            <div class="ck"><svg viewBox="0 0 12 12" fill="none">
+                                    <polyline points="1,6 4.5,9.5 11,2.5" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="ci-text">Long-Term Partnership Approach</div>
+                        </div>
+                        <div class="ci fu d3">
+                            <div class="ck"><svg viewBox="0 0 12 12" fill="none">
+                                    <polyline points="1,6 4.5,9.5 11,2.5" stroke="white" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg></div>
+                            <div class="ci-text">Scalable &amp; Secure Architecture Design</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-right-col fu d2">
+                    <div class="wc">
+                        <div class="wc-n">10<span>+</span></div>
+                        <div class="wc-d">Years delivering enterprise IT in Southeast Asia</div>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">50<span>+</span></div>
+                        <div class="wc-d">Mission-critical projects completed</div>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">4</div>
+                        <div class="wc-d">Regulated industries served in Thailand</div>
+                    </div>
+                    <div class="wc">
+                        <div class="wc-n">100<span>%</span></div>
+                        <div class="wc-d">Client retention through structured governance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="cta-inner">
+            <div class="cta-eyebrow">Let's Work Together</div>
+            <h2 class="fu">Looking for a reliable<br />enterprise IT partner in Thailand?</h2>
+            <p class="fu">Let's discuss your current challenges and future roadmap.</p>
+            <div class="cta-btns fu">
+                <a href="mailto:contact@netko.co.th" class="btn-p">Contact Us →</a>
+                <a href="#cap" class="btn-s-inv">Our Services →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="ft">
+            <div>
+                <a href="#"><img src="logo1.png" alt="NETKO"
+                        style="height:42px;filter:drop-shadow(0 2px 6px rgba(15,30,58,.15))" /></a>
+                <p class="ft-desc">Enterprise IT &amp; Digital Transformation Partner for Thailand.</p>
+            </div>
+            <div>
+                <div class="ft-title">Services</div>
+                <ul class="ft-links">
+                    <li><a href="#cap">IT Outsourcing</a></li>
+                    <li><a href="#cap">Digital Platform &amp; AI</a></li>
+                    <li><a href="#cap">System Integration</a></li>
+                    <li><a href="#cap">Cloud Infrastructure</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="ft-title">Company</div>
+                <ul class="ft-links">
+                    <li><a href="#why">Why NETKO</a></li>
+                    <li><a href="#orgs">Our Clients</a></li>
+                    <li><a href="#cta">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fb">
+            <p>© 2025 <span>NETKO</span>. All rights reserved.</p>
+            <p>Bangkok, Thailand</p>
+        </div>
+    </footer>
+    <script>
+        const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('on')), { threshold: .1 });
+        document.querySelectorAll('.fu').forEach(e => io.observe(e));
+    </script>
+</body>
+
+</html>

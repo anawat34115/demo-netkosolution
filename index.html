@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NETKO – Enterprise IT & Digital Transformation Partner Thailand</title>
+  <meta name="description"
+    content="NETKO delivers structured IT Outsourcing, Enterprise Software Development, Secure System Integration, Digital Platforms, and AI-Enabled Solutions in Thailand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ==========================================
+       DESIGN TOKENS
+    ========================================== */
+    :root {
+      --navy: #0F1E3A;
+      --deep-navy: #132B50;
+      --green: #1FA67A;
+      --green-soft: #35C18D;
+      --gray-light: #F4F6F9;
+      --white: #FFFFFF;
+      --navy-75: rgba(15, 30, 58, 0.75);
+      --green-glow: rgba(31, 166, 122, 0.18);
+      --green-glow2: rgba(53, 193, 141, 0.10);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-dark: rgba(15, 30, 58, 0.12);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Sarabun', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       NAVBAR
+    ========================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 5%;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 30, 58, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      height: 48px;
+      width: auto;
+      mix-blend-mode: screen;
+      filter: brightness(1.1);
+    }
+
+    .nav-logo-text {
+      display: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--green-soft);
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: white !important;
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-soft) !important;
+      transform: translateY(-1px);
+      color: white !important;
+    }
+
+    /* ==========================================
+       SECTION 1: HERO
+    ========================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+
+    /* Geometric background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 50%, rgba(31, 166, 122, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(19, 43, 80, 0.9) 0%, transparent 60%),
+        linear-gradient(160deg, #0F1E3A 0%, #132B50 60%, #0F1E3A 100%);
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(31, 166, 122, 0.35), transparent 70%);
+      top: 5%;
+      right: 8%;
+      animation-duration: 9s;
+    }
+
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(53, 193, 141, 0.2), transparent 70%);
+      bottom: 15%;
+      right: 30%;
+      animation-duration: 12s;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.05);
+      }
+    }
+
+    /* Hero decorative element */
+    .hero-deco {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.06;
+    }
+
+    .hero-deco svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(31, 166, 122, 0.12);
+      border: 1px solid rgba(31, 166, 122, 0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-soft);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green-soft);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--green-soft);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .hero-title .accent {
+      color: var(--green-soft);
+    }
+
+
+
+    .hero-desc {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 10px;
+      max-width: 680px;
+    }
+
+
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-soft) 100%);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(31, 166, 122, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(31, 166, 122, 0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green-soft);
+      background: rgba(53, 193, 141, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-arrow {
+      font-size: 16px;
+      transition: transform var(--transition);
+    }
+
+    .btn-primary:hover .btn-arrow,
+    .btn-secondary:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Hero stats bar */
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      margin-top: 72px;
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      max-width: 760px;
+    }
+
+    .hero-stat {
+      flex: 1;
+      padding-right: 40px;
+    }
+
+    .hero-stat:not(:last-child) {
+      border-right: 1px solid var(--border);
+      margin-right: 40px;
+    }
+
+    .hero-stat-num {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-num span {
+      color: var(--green-soft);
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.3px;
+      line-height: 1.4;
+    }
+
+    /* ==========================================
+       SHARED SECTION STYLES
+    ========================================== */
+    section {
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 5%;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+
+
+    /* ==========================================
+       SECTION 2: ORGANIZATIONS (light bg)
+    ========================================== */
+    #organizations {
+      background: var(--gray-light);
+    }
+
+    #organizations .section-heading {
+      color: var(--navy);
+    }
+
+    #organizations .section-label {
+      color: var(--green);
+    }
+
+    #organizations .section-label::before {
+      background: var(--green);
+    }
+
+    .org-subtitle {
+      font-size: 15px;
+      color: rgba(15, 30, 58, 0.55);
+      margin-bottom: 6px;
+    }
+
+
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .logo-card {
+      background: var(--white);
+      border: 1px solid rgba(15, 30, 58, 0.08);
+      border-radius: 12px;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+
+    .logo-card:hover {
+      box-shadow: 0 12px 40px rgba(15, 30, 58, 0.1);
+      transform: translateY(-4px);
+      border-color: rgba(31, 166, 122, 0.25);
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .logo-icon.pharma {
+      background: linear-gradient(135deg, #0F1E3A, #1FA67A);
+    }
+
+    .logo-icon.unison {
+      background: linear-gradient(135deg, #132B50, #35C18D);
+    }
+
+    .logo-icon.fcp {
+      background: linear-gradient(135deg, #1FA67A, #35C18D);
+    }
+
+    .logo-icon.allres {
+      background: linear-gradient(135deg, #0d2d5e, #1FA67A);
+    }
+
+    .logo-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .logo-sector {
+      font-size: 11px;
+      color: rgba(15, 30, 58, 0.45);
+      text-align: center;
+    }
+
+    .org-note {
+      font-size: 12px;
+      color: rgba(15, 30, 58, 0.4);
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================
+       SECTION 3: CORE CAPABILITIES (dark)
+    ========================================== */
+    #capabilities {
+      background: var(--deep-navy);
+      overflow: hidden;
+    }
+
+    #capabilities::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(31, 166, 122, 0.4), transparent);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .cap-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .cap-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), var(--green-soft));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      transform-origin: left;
+    }
+
+    .cap-card:hover {
+      border-color: rgba(31, 166, 122, 0.25);
+      background: rgba(31, 166, 122, 0.04);
+      transform: translateY(-4px);
+    }
+
+    .cap-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .cap-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(31, 166, 122, 0.5);
+      margin-bottom: 24px;
+    }
+
+    .cap-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--green-glow);
+      border: 1px solid rgba(31, 166, 122, 0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+
+    .cap-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .cap-desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .cap-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .cap-tag {
+      font-size: 11px;
+      color: rgba(31, 166, 122, 0.8);
+      background: rgba(31, 166, 122, 0.08);
+      border: 1px solid rgba(31, 166, 122, 0.15);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    /* ==========================================
+       SECTION 4: WHY NETKO (light bg)
+    ========================================== */
+    #why {
+      background: var(--white);
+    }
+
+    #why .section-heading {
+      color: var(--navy);
+    }
+
+    #why .section-label {
+      color: var(--green);
+    }
+
+    #why .section-label::before {
+      background: var(--green);
+    }
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-left {}
+
+    .why-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(15, 30, 58, 0.65);
+      margin-bottom: 8px;
+    }
+
+
+
+    .why-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(15, 30, 58, 0.07);
+      align-items: flex-start;
+    }
+
+    .why-item:last-child {
+      border-bottom: none;
+    }
+
+    .why-check {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--green), var(--green-soft));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-check svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .why-item-text {}
+
+    .why-item-en {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+
+
+    /* Right panel */
+    .why-right {
+      position: relative;
+    }
+
+    .why-panel {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-panel::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(31, 166, 122, 0.2), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .why-panel-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 24px;
+    }
+
+    .why-metric {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .why-metric:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .why-metric:first-child {
+      padding-top: 0;
+    }
+
+    .why-metric-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .why-metric-num span {
+      color: var(--green-soft);
+    }
+
+    .why-metric-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ==========================================
+       SECTION 5: CTA (gradient dark)
+    ========================================== */
+    #cta-section {
+      background: linear-gradient(135deg, #0a1628 0%, var(--deep-navy) 50%, #0a1628 100%);
+      overflow: hidden;
+    }
+
+    #cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(31, 166, 122, 0.1), transparent 70%);
+    }
+
+    .cta-inner {
+      position: relative;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 100px 5%;
+    }
+
+    .cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 24px;
+    }
+
+    .cta-title {
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+
+
+    .cta-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+    footer {
+      background: #080f1c;
+      padding: 60px 5% 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-desc {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 16px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--green-soft);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .footer-copy span {
+      color: var(--green);
+    }
+
+    /* ==========================================
+       SCROLL ANIMATIONS
+    ========================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .fade-up-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .fade-up-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+    @media (max-width: 1024px) {
+      .cap-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 4%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .logo-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .hero-stat {
+        border-right: none !important;
+        margin-right: 0 !important;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+      }
+
+      .hero-stat:last-child {
+        border-bottom: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <img src="logo1.png" alt="NETKO" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#organizations">Clients</a></li>
+      <li><a href="#capabilities">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#cta-section" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======== SECTION 1: HERO ======== -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Decorative geometric -->
+    <div class="hero-deco">
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="200" cy="200" r="180" stroke="white" stroke-width="1" />
+        <circle cx="200" cy="200" r="130" stroke="white" stroke-width="1" />
+        <circle cx="200" cy="200" r="80" stroke="white" stroke-width="1" />
+        <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="1" />
+        <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="1" />
+        <line x1="73" y1="73" x2="327" y2="327" stroke="white" stroke-width="0.5" />
+        <line x1="327" y1="73" x2="73" y2="327" stroke="white" stroke-width="0.5" />
+        <polygon points="200,40 356,290 44,290" stroke="white" stroke-width="0.8" fill="none" />
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Enterprise IT Partner · Thailand</div>
+
+      <h1 class="hero-title">
+        Enterprise IT &amp; <span class="accent">Digital Transformation</span><br />Partner for Thailand
+      </h1>
+
+      <p class="hero-desc">
+        NETKO delivers structured IT Outsourcing, Enterprise Software Development, Secure System Integration, Digital
+        Platforms, and AI-Enabled Solutions engineered to support mission-critical operations and sustainable business
+        transformation.
+      </p>
+      <p class="hero-desc" style="margin-bottom: 40px;">
+        We partner with organizations across Thailand to modernize technology ecosystems, strengthen governance
+        frameworks, optimize operational efficiency, and enable scalable digital growth through enterprise-grade
+        architecture and disciplined execution.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#cta-section" class="btn-primary">Request Consultation <span class="btn-arrow">→</span></a>
+        <a href="#capabilities" class="btn-secondary">Explore Our Services <span class="btn-arrow">→</span></a>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">10<span>+</span></div>
+        <div class="hero-stat-label">Years of Enterprise<br />IT Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Enterprise Projects<br />Delivered</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Major Industries<br />Served in Thailand</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SECTION 2: ORGANIZATIONS ======== -->
+  <section id="organizations">
+    <div class="section-inner">
+      <div class="section-label">Trusted Partners</div>
+      <h2 class="section-heading fade-up">Organizations We Support</h2>
+      <p class="org-subtitle fade-up">Supporting enterprise IT operations across regulated and operational industries in
+        Thailand.</p>
+
+      <div class="logo-grid">
+        <div class="logo-card fade-up fade-up-delay-1">
+          <div class="logo-icon pharma">B</div>
+          <div class="logo-name">B.GRIMM PHARMA</div>
+          <div class="logo-sector">Pharmaceutical</div>
+        </div>
+        <div class="logo-card fade-up fade-up-delay-2">
+          <div class="logo-icon unison">U</div>
+          <div class="logo-name">UNISON</div>
+          <div class="logo-sector">Enterprise</div>
+        </div>
+        <div class="logo-card fade-up fade-up-delay-3">
+          <div class="logo-icon fcp">F</div>
+          <div class="logo-name">F.C.P</div>
+          <div class="logo-sector">Industrial</div>
+        </div>
+        <div class="logo-card fade-up fade-up-delay-3">
+          <div class="logo-icon allres">AR</div>
+          <div class="logo-name">All Research</div>
+          <div class="logo-sector">Research & Analytics</div>
+        </div>
+      </div>
+
+      <p class="org-note fade-up">Selected engagements in Thailand.</p>
+    </div>
+  </section>
+
+  <!-- ======== SECTION 3: CORE CAPABILITIES ======== -->
+  <section id="capabilities">
+    <div class="section-inner">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-heading fade-up">Our Core Capabilities</h2>
+
+      <div class="cap-grid">
+
+        <!-- Card 1 -->
+        <div class="cap-card fade-up fade-up-delay-1">
+          <div class="cap-number">01</div>
+          <div class="cap-icon">🖥️</div>
+          <div class="cap-title">Enterprise IT Outsourcing</div>
+          <p class="cap-desc">Dedicated development teams, SAP &amp; integration specialists, long-term technical
+            support.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Dedicated Teams</span>
+            <span class="cap-tag">SAP</span>
+            <span class="cap-tag">Long-term Support</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="cap-card fade-up fade-up-delay-2">
+          <div class="cap-number">02</div>
+          <div class="cap-icon">🤖</div>
+          <div class="cap-title">Digital Platform &amp; AI Development</div>
+          <p class="cap-desc">Enterprise web systems, workflow automation, AI-enabled decision support.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Web Systems</span>
+            <span class="cap-tag">Workflow AI</span>
+            <span class="cap-tag">Decision Support</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="cap-card fade-up fade-up-delay-3">
+          <div class="cap-number">03</div>
+          <div class="cap-icon">☁️</div>
+          <div class="cap-title">System Integration &amp; Cloud</div>
+          <p class="cap-desc">Secure infrastructure, scalable architecture, structured deployment.</p>
+          <div class="cap-tags">
+            <span class="cap-tag">Secure Infra</span>
+            <span class="cap-tag">Scalable Arch</span>
+            <span class="cap-tag">Cloud Deploy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SECTION 4: WHY NETKO ======== -->
+  <section id="why">
+    <div class="section-inner">
+      <div class="why-layout">
+        <div class="why-left">
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-heading fade-up">Why NETKO</h2>
+          <p class="why-desc fade-up">We go beyond technology delivery — we build governance-aware, scalable systems
+            with an intimate understanding of Thailand's enterprise landscape.</p>
+
+          <div class="why-checklist">
+            <div class="why-item fade-up">
+              <div class="why-check">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <polyline points="2,7 5.5,10.5 12,3" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="why-item-text">
+                <div class="why-item-en">Structured Delivery Governance</div>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-1">
+              <div class="why-check">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <polyline points="2,7 5.5,10.5 12,3" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="why-item-text">
+                <div class="why-item-en">Compliance-Aware Execution</div>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-2">
+              <div class="why-check">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <polyline points="2,7 5.5,10.5 12,3" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="why-item-text">
+                <div class="why-item-en">Thailand-Focused Operational Understanding</div>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-3">
+              <div class="why-check">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <polyline points="2,7 5.5,10.5 12,3" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="why-item-text">
+                <div class="why-item-en">Long-Term Partnership Approach</div>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-3">
+              <div class="why-check">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <polyline points="2,7 5.5,10.5 12,3" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="why-item-text">
+                <div class="why-item-en">Scalable &amp; Secure Architecture Design</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-right fade-up fade-up-delay-2">
+          <div class="why-panel">
+            <div class="why-panel-label">NETKO By The Numbers</div>
+            <div class="why-metric">
+              <div class="why-metric-num">10<span>+</span></div>
+              <div class="why-metric-desc">Years delivering enterprise IT in Southeast Asia</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num">50<span>+</span></div>
+              <div class="why-metric-desc">Mission-critical projects completed</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num">4</div>
+              <div class="why-metric-desc">Regulated industries served in Thailand</div>
+            </div>
+            <div class="why-metric">
+              <div class="why-metric-num">100<span>%</span></div>
+              <div class="why-metric-desc">Client retention through structured governance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SECTION 5: CTA ======== -->
+  <section id="cta-section">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">Let's Work Together</div>
+      <h2 class="cta-title fade-up">Looking for a reliable enterprise<br />IT partner in Thailand?</h2>
+      <p class="cta-sub fade-up">Let's discuss your current challenges and future roadmap.</p>
+      <div class="cta-buttons fade-up">
+      </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="#" class="nav-logo" style="text-decoration:none;">
+          <img src="logo1.png" alt="NETKO" class="nav-logo-img" />
+        </a>
+        <p class="footer-brand-desc">Enterprise IT &amp; Digital Transformation Partner for Thailand. Delivering
+          structured, governance-aware technology solutions since day one.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#capabilities">IT Outsourcing</a></li>
+          <li><a href="#capabilities">Digital Platform &amp; AI</a></li>
+          <li><a href="#capabilities">System Integration</a></li>
+          <li><a href="#capabilities">Cloud Infrastructure</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#why">Why NETKO</a></li>
+          <li><a href="#organizations">Our Clients</a></li>
+          <li><a href="#cta-section">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 <span>NETKO</span>. All rights reserved. Enterprise IT Partner for Thailand.</p>
+      <p class="footer-copy">Bangkok, Thailand</p>
+    </div>
+  </footer>
+
+  <!-- ======== SCROLL ANIMATION JS ======== -->
+  <script>
+    // IntersectionObserver for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'rgba(15,30,58,0.97)';
+        navbar.style.boxShadow = '0 4px 32px rgba(0,0,0,0.3)';
+      } else {
+        navbar.style.background = 'rgba(15,30,58,0.85)';
+        navbar.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+
+</html>
