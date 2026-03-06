@@ -448,7 +448,13 @@
 
         .lead-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             gap: 16px
         }
 
@@ -787,6 +793,7 @@
 
             .svc1-grid,
             .lead-grid,
+            .delivery-grid,
             .ai-caps-grid {
                 grid-template-columns: 1fr 1fr
             }
@@ -819,6 +826,7 @@
 
             .svc1-grid,
             .lead-grid,
+            .delivery-grid,
             .ai-caps-grid {
                 grid-template-columns: 1fr
             }
@@ -866,9 +874,10 @@
         <div class="inner">
             <div class="s-tag fu">Service 01</div>
             <h2 class="fu">Enterprise IT Outsourcing</h2>
-            <p class="svc-intro fu d1">NETKO provides qualified technology professionals supported by structured
-                governance frameworks and disciplined delivery management — ensuring reliability, scalability, and
-                measurable business outcomes for mission-critical environments.</p>
+            <p class="svc-intro fu d1">NETKO provides skilled technology professionals supported by structured
+                governance frameworks and disciplined delivery management — enabling organizations to scale their
+                technology teams efficiently while maintaining high standards of quality, transparency, and performance.
+            </p>
 
             <!-- Service Models -->
             <div class="svc-subsection">
@@ -924,24 +933,62 @@
 
             <!-- Leadership -->
             <div class="svc-subsection">
-                <div class="sub-label fu">Project & Delivery Leadership</div>
+                <div class="sub-label fu">Product &amp; Delivery Leadership</div>
                 <div class="lead-grid">
                     <div class="lead-card fu d1">
-                        <div class="lead-role">PO</div>
-                        <div class="lead-name">Product Owner</div>
-                        <p class="lead-desc">Managing product vision, backlog prioritization, and stakeholder alignment.
-                        </p>
+                        <div class="lead-role">PdM</div>
+                        <div class="lead-name">Product Manager</div>
+                        <p class="lead-desc">Defining product strategy, aligning technology initiatives with business
+                            objectives, and driving long-term product value and roadmap execution.</p>
                     </div>
                     <div class="lead-card fu d2">
-                        <div class="lead-role">PM</div>
-                        <div class="lead-name">Project Manager</div>
-                        <p class="lead-desc">Overseeing scope, budget, timeline, risk, and governance compliance.</p>
+                        <div class="lead-role">PO</div>
+                        <div class="lead-name">Product Owner</div>
+                        <p class="lead-desc">Managing product backlog, prioritizing features, and ensuring alignment
+                            between development teams and business stakeholders.</p>
                     </div>
                     <div class="lead-card fu d3">
+                        <div class="lead-role">PM</div>
+                        <div class="lead-name">Project Manager</div>
+                        <p class="lead-desc">Overseeing project scope, timeline, budget, risk management, and governance
+                            compliance.</p>
+                    </div>
+                    <div class="lead-card fu d4">
                         <div class="lead-role">TL</div>
                         <div class="lead-name">Technical Lead</div>
-                        <p class="lead-desc">Leading technical architecture, code standards, and engineering best
-                            practices.</p>
+                        <p class="lead-desc">Leading system architecture, engineering standards, and technical delivery
+                            oversight.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Development & Delivery Team -->
+            <div class="svc-subsection">
+                <div class="sub-label fu">Product Development &amp; Delivery Team</div>
+                <div class="delivery-grid">
+                    <div class="lead-card fu d1">
+                        <div class="lead-role">BA</div>
+                        <div class="lead-name">Business Analyst</div>
+                        <p class="lead-desc">Gathering and translating business requirements into functional
+                            specifications and system solutions.</p>
+                    </div>
+                    <div class="lead-card fu d2">
+                        <div class="lead-role">QA</div>
+                        <div class="lead-name">QA Engineer</div>
+                        <p class="lead-desc">Designing and executing testing strategies, ensuring system reliability and
+                            product quality.</p>
+                    </div>
+                    <div class="lead-card fu d3">
+                        <div class="lead-role">Dev</div>
+                        <div class="lead-name">Software Engineer</div>
+                        <p class="lead-desc">Developing scalable enterprise applications across front-end, back-end, and
+                            integration layers.</p>
+                    </div>
+                    <div class="lead-card fu d4">
+                        <div class="lead-role">UX/UI</div>
+                        <div class="lead-name">UX/UI Designer</div>
+                        <p class="lead-desc">Designing user-centric digital experiences, intuitive interfaces, and
+                            optimized user journeys.</p>
                     </div>
                 </div>
             </div>
