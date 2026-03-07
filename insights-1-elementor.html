@@ -1,0 +1,835 @@
+<!--
+=======================================================
+  NETKO — Insights & Case Studies · Elementor HTML
+  แต่ละ block = 1 HTML Widget ใน Elementor
+  ตั้งค่า Section: Width = Full Width, Padding = 0
+=======================================================
+-->
+
+
+<!-- ============================================================
+     BLOCK 0 — SHARED BASE CSS
+     ============================================================ -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    .nk-cs * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    .nk-cs {
+        --green: #1FA67A;
+        --soft: #35C18D;
+        --navy: #0F1E3A;
+        --deep: #132B50;
+        --border: rgba(255, 255, 255, .07);
+        --t: .3s cubic-bezier(.4, 0, .2, 1);
+        font-family: 'Inter', sans-serif
+    }
+
+    .nk-cs-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 96px 6%
+    }
+
+    .nk-cs-s-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #1FA67A;
+        margin-bottom: 14px
+    }
+
+    .nk-cs-s-tag::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        background: #1FA67A;
+        border-radius: 2px
+    }
+
+    .nk-cs-fu {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity .65s ease, transform .65s ease
+    }
+
+    .nk-cs-fu.nk-cs-on {
+        opacity: 1;
+        transform: none
+    }
+
+    .nk-cs-d1 {
+        transition-delay: .1s
+    }
+
+    .nk-cs-d2 {
+        transition-delay: .2s
+    }
+
+    .nk-cs-d3 {
+        transition-delay: .3s
+    }
+
+    @keyframes nk-cs-pulse {
+
+        0%,
+        100% {
+            opacity: .6;
+            transform: scale(1)
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.08)
+        }
+    }
+
+    @keyframes nk-cs-blink {
+
+        0%,
+        100% {
+            opacity: 1
+        }
+
+        50% {
+            opacity: .3
+        }
+    }
+</style>
+
+
+<!-- ============================================================
+     BLOCK 1 — HERO
+     ============================================================ -->
+<style>
+    .nk-cs-hero {
+        min-height: 48vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 120px 6% 72px
+    }
+
+    .nk-cs-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #07101f 0%, #0F1E3A 40%, #132B50 100%)
+    }
+
+    .nk-cs-hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(31, 166, 122, .06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(31, 166, 122, .06) 1px, transparent 1px);
+        background-size: 80px 80px
+    }
+
+    .nk-cs-hero-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(31, 166, 122, .1), transparent 65%);
+        top: -100px;
+        right: -100px;
+        animation: nk-cs-pulse 6s ease-in-out infinite
+    }
+
+    .nk-cs-hero-wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 820px
+    }
+
+    .nk-cs-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(31, 166, 122, .1);
+        border: 1px solid rgba(31, 166, 122, .25);
+        border-radius: 100px;
+        padding: 6px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #35C18D;
+        margin-bottom: 28px
+    }
+
+    .nk-cs-eyebrow::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #35C18D;
+        box-shadow: 0 0 10px #35C18D;
+        animation: nk-cs-blink 2s infinite
+    }
+
+    .nk-cs-hero h1 {
+        font-size: clamp(34px, 4.5vw, 56px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin-bottom: 18px;
+        color: #fff
+    }
+
+    .nk-cs-hero h1 em {
+        font-style: normal;
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text
+    }
+
+    .nk-cs-hero-sub {
+        font-size: 16px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .55);
+        max-width: 640px
+    }
+</style>
+
+<div class="nk-cs nk-cs-hero">
+    <div class="nk-cs-hero-bg"></div>
+    <div class="nk-cs-hero-grid"></div>
+    <div class="nk-cs-hero-glow"></div>
+    <div class="nk-cs-hero-wrap">
+        <div class="nk-cs-eyebrow">Insights &amp; Case Studies</div>
+        <h1>Enterprise Case<br><em>Portfolio</em></h1>
+        <p class="nk-cs-hero-sub">NETKO delivers mission-critical enterprise platforms designed to modernize operations,
+            enhance governance, and unlock data-driven decision-making across industries.</p>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 2 — CASE PORTFOLIO (3 Featured Cases)
+     ============================================================ -->
+<style>
+    .nk-cs-portfolio {
+        background: #0F1E3A;
+        position: relative
+    }
+
+    .nk-cs-portfolio::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(53, 193, 141, .3), transparent)
+    }
+
+    /* Portfolio header */
+    .nk-cs-port-head {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 56px
+    }
+
+    .nk-cs-port-head h2 {
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.15;
+        color: #fff
+    }
+
+    .nk-cs-port-head p {
+        font-size: 14.5px;
+        line-height: 1.85;
+        color: rgba(255, 255, 255, .5)
+    }
+
+    /* Case cards grid */
+    .nk-cs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px
+    }
+
+    /* Individual card */
+    .nk-cs-card {
+        background: rgba(255, 255, 255, .025);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color .3s, transform .3s, background .3s;
+        position: relative
+    }
+
+    .nk-cs-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #1FA67A, #35C18D);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .4s ease
+    }
+
+    .nk-cs-card:hover {
+        border-color: rgba(53, 193, 141, .22);
+        background: rgba(31, 166, 122, .04);
+        transform: translateY(-6px)
+    }
+
+    .nk-cs-card:hover::before {
+        transform: scaleX(1)
+    }
+
+    /* Card header band */
+    .nk-cs-card-head {
+        padding: 28px 28px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .nk-cs-card-num {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        color: rgba(31, 166, 122, .6);
+        margin-bottom: 12px
+    }
+
+    .nk-cs-card-subtitle {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #35C18D;
+        margin-bottom: 12px
+    }
+
+    .nk-cs-card-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.35;
+        margin-bottom: 10px
+    }
+
+    .nk-cs-card-overview {
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, .45)
+    }
+
+    /* Outcomes */
+    .nk-cs-card-body {
+        padding: 22px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+        flex: 1
+    }
+
+    .nk-cs-section-label {
+        font-size: 9.5px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, .3);
+        margin-bottom: 14px
+    }
+
+    .nk-cs-outcomes {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 22px
+    }
+
+    .nk-cs-outcome {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, .75);
+        line-height: 1.45;
+        font-weight: 500
+    }
+
+    .nk-cs-check {
+        color: #35C18D;
+        font-weight: 900;
+        flex-shrink: 0;
+        font-size: 13px;
+        margin-top: 1px
+    }
+
+    /* Value delivered */
+    .nk-cs-card-footer {
+        padding: 20px 28px 26px
+    }
+
+    .nk-cs-value-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px
+    }
+
+    .nk-cs-value-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, .45);
+        line-height: 1.45
+    }
+
+    .nk-cs-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(31, 166, 122, .5);
+        flex-shrink: 0;
+        margin-top: 6px
+    }
+
+    @media(max-width:1024px) {
+        .nk-cs-grid {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .nk-cs-port-head {
+            grid-template-columns: 1fr;
+            gap: 20px
+        }
+    }
+
+    @media(max-width:640px) {
+        .nk-cs-grid {
+            grid-template-columns: 1fr
+        }
+    }
+</style>
+
+<div class="nk-cs nk-cs-portfolio">
+    <div class="nk-cs-inner">
+
+        <!-- Section header -->
+        <div class="nk-cs-port-head">
+            <div>
+                <div class="nk-cs-s-tag nk-cs-fu">Enterprise Case Portfolio</div>
+                <h2 class="nk-cs-fu nk-cs-d1">Transforming Enterprise Operations Through Scalable Digital Platforms</h2>
+            </div>
+            <p class="nk-cs-fu nk-cs-d2">NETKO delivers mission-critical enterprise platforms designed to modernize
+                operations, enhance governance, and unlock data-driven decision-making across industries.</p>
+        </div>
+
+        <!-- 3 Case Cards -->
+        <div class="nk-cs-grid">
+
+            <!-- CASE 01 -->
+            <div class="nk-cs-card nk-cs-fu nk-cs-d1">
+                <div class="nk-cs-card-head">
+                    <div class="nk-cs-card-num">CASE 01</div>
+                    <div class="nk-cs-card-subtitle">Enterprise Workflow &amp; Financial Governance</div>
+                    <div class="nk-cs-card-title">Online Request, Approval &amp; Budget Management Platform</div>
+                    <p class="nk-cs-card-overview">A fully integrated digital workflow platform enabling end-to-end
+                        request submission, multi-level approval, budget validation, and disbursement tracking in real
+                        time.</p>
+                </div>
+                <div class="nk-cs-card-body">
+                    <div class="nk-cs-section-label">Strategic Outcomes</div>
+                    <div class="nk-cs-outcomes">
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>60% reduction in document approval cycle time</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>95% elimination of paper-based processes</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>Real-time budget visibility across departments</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>65% reduction in disbursement and accounting errors</span>
+                        </div>
+                    </div>
+                    <div class="nk-cs-section-label">Enterprise Value Delivered</div>
+                    <div class="nk-cs-value-list">
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Strengthened financial governance and audit
+                                readiness</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Enhanced cross-department transparency</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Improved employee experience via self-service
+                                workflows</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Enabled executive-level budget monitoring
+                                dashboards</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE 02 -->
+            <div class="nk-cs-card nk-cs-fu nk-cs-d2">
+                <div class="nk-cs-card-head">
+                    <div class="nk-cs-card-num">CASE 02</div>
+                    <div class="nk-cs-card-subtitle">Digital Core Modernization &amp; Procurement Acceleration</div>
+                    <div class="nk-cs-card-title">SAP PR Automation via API Integration with Power Platform</div>
+                    <p class="nk-cs-card-overview">An API-driven automation framework connecting SAP with Microsoft
+                        Power Platform to streamline Purchase Requisition (PR) creation while preserving ERP core
+                        integrity.</p>
+                </div>
+                <div class="nk-cs-card-body">
+                    <div class="nk-cs-section-label">Strategic Outcomes</div>
+                    <div class="nk-cs-outcomes">
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>70% reduction in PR creation time</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>60% reduction in PR errors and rework</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>Enabled low-code extensibility for future workflows</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>Data-driven procurement insights for executives</span>
+                        </div>
+                    </div>
+                    <div class="nk-cs-section-label">Enterprise Value Delivered</div>
+                    <div class="nk-cs-value-list">
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Protected ERP digital core through secure API
+                                architecture</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Reduced dependency on SAP GUI for business users</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Improved procurement cycle efficiency</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Enabled advanced analytics and forecasting
+                                capabilities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CASE 03 -->
+            <div class="nk-cs-card nk-cs-fu nk-cs-d3">
+                <div class="nk-cs-card-head">
+                    <div class="nk-cs-card-num">CASE 03</div>
+                    <div class="nk-cs-card-subtitle">Large-Scale Operational Optimization</div>
+                    <div class="nk-cs-card-title">Fleet &amp; Chauffeur Management Platform</div>
+                    <p class="nk-cs-card-overview">A centralized fleet operations platform managing vehicle booking,
+                        dispatch, driver allocation, and cost tracking across large enterprise environments.</p>
+                </div>
+                <div class="nk-cs-card-body">
+                    <div class="nk-cs-section-label">Strategic Outcomes</div>
+                    <div class="nk-cs-outcomes">
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>80% operational efficiency improvement</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>Supported 500+ concurrent vehicles</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>Booking response time under 10 seconds</span>
+                        </div>
+                        <div class="nk-cs-outcome">
+                            <span class="nk-cs-check">✔</span>
+                            <span>USD 10M annual cost savings</span>
+                        </div>
+                    </div>
+                    <div class="nk-cs-section-label">Enterprise Value Delivered</div>
+                    <div class="nk-cs-value-list">
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Optimized asset utilization</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Reduced operational overhead</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Real-time fleet performance monitoring</span>
+                        </div>
+                        <div class="nk-cs-value-item">
+                            <div class="nk-cs-dot"></div><span>Scalable architecture for multi-site operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /nk-cs-grid -->
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 3 — MORE CASES TEASER (remaining 4 as minimal list)
+     ============================================================ -->
+<style>
+    .nk-cs-more {
+        background: #132B50;
+        position: relative
+    }
+
+    .nk-cs-more::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(53, 193, 141, .3), transparent)
+    }
+
+    .nk-cs-more-head {
+        margin-bottom: 40px
+    }
+
+    .nk-cs-more-head h2 {
+        font-size: clamp(22px, 2.5vw, 32px);
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -1px;
+        margin-bottom: 8px
+    }
+
+    .nk-cs-more-head p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, .45)
+    }
+
+    .nk-cs-more-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px
+    }
+
+    .nk-cs-more-item {
+        background: rgba(255, 255, 255, .025);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 14px;
+        padding: 24px 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        transition: border-color .3s, background .3s
+    }
+
+    .nk-cs-more-item:hover {
+        border-color: rgba(53, 193, 141, .2);
+        background: rgba(31, 166, 122, .03)
+    }
+
+    .nk-cs-more-num {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: rgba(31, 166, 122, .5);
+        flex-shrink: 0;
+        padding-top: 4px
+    }
+
+    .nk-cs-more-body {}
+
+    .nk-cs-more-sub {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(53, 193, 141, .6);
+        margin-bottom: 6px
+    }
+
+    .nk-cs-more-title {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.35;
+        margin-bottom: 8px
+    }
+
+    .nk-cs-more-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px
+    }
+
+    .nk-cs-metric-pill {
+        font-size: 11px;
+        font-weight: 600;
+        color: #35C18D;
+        background: rgba(31, 166, 122, .08);
+        border: 1px solid rgba(31, 166, 122, .15);
+        border-radius: 100px;
+        padding: 4px 12px
+    }
+
+    @media(max-width:700px) {
+        .nk-cs-more-grid {
+            grid-template-columns: 1fr
+        }
+    }
+</style>
+
+<div class="nk-cs nk-cs-more">
+    <div class="nk-cs-inner">
+        <div class="nk-cs-more-head">
+            <div class="nk-cs-s-tag nk-cs-fu">Additional Cases</div>
+            <h2 class="nk-cs-fu nk-cs-d1">More Enterprise Engagements</h2>
+            <p class="nk-cs-fu nk-cs-d2">Further examples of NETKO's delivery across AI, healthcare, and education
+                sectors.</p>
+        </div>
+        <div class="nk-cs-more-grid">
+
+            <div class="nk-cs-more-item nk-cs-fu nk-cs-d1">
+                <div class="nk-cs-more-num">04</div>
+                <div class="nk-cs-more-body">
+                    <div class="nk-cs-more-sub">Intelligent Enterprise Decision Engine</div>
+                    <div class="nk-cs-more-title">AI Supply Chain Decision Platform</div>
+                    <div class="nk-cs-more-metrics">
+                        <span class="nk-cs-metric-pill">1,000+ concurrent requests</span>
+                        <span class="nk-cs-metric-pill">Generative AI</span>
+                        <span class="nk-cs-metric-pill">Enterprise-grade</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nk-cs-more-item nk-cs-fu nk-cs-d2">
+                <div class="nk-cs-more-num">05</div>
+                <div class="nk-cs-more-body">
+                    <div class="nk-cs-more-sub">Smart Workforce Control &amp; Compliance</div>
+                    <div class="nk-cs-more-title">AI Attendance Management</div>
+                    <div class="nk-cs-more-metrics">
+                        <span class="nk-cs-metric-pill">Real-time tracking</span>
+                        <span class="nk-cs-metric-pill">Facial recognition</span>
+                        <span class="nk-cs-metric-pill">GPS validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nk-cs-more-item nk-cs-fu nk-cs-d1">
+                <div class="nk-cs-more-num">06</div>
+                <div class="nk-cs-more-body">
+                    <div class="nk-cs-more-sub">Integrated Healthcare Data &amp; Financial Automation</div>
+                    <div class="nk-cs-more-title">Medical Data Platform</div>
+                    <div class="nk-cs-more-metrics">
+                        <span class="nk-cs-metric-pill">Automated reporting</span>
+                        <span class="nk-cs-metric-pill">Payment integration</span>
+                        <span class="nk-cs-metric-pill">Executive dashboards</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nk-cs-more-item nk-cs-fu nk-cs-d2">
+                <div class="nk-cs-more-num">07</div>
+                <div class="nk-cs-more-body">
+                    <div class="nk-cs-more-sub">End-to-End Academic Digital Transformation</div>
+                    <div class="nk-cs-more-title">Education Management System</div>
+                    <div class="nk-cs-more-metrics">
+                        <span class="nk-cs-metric-pill">Student data centralization</span>
+                        <span class="nk-cs-metric-pill">Multi-campus ready</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 4 — CTA BAND
+     ============================================================ -->
+<style>
+    .nk-cs-cta {
+        background: linear-gradient(135deg, rgba(31, 166, 122, .12), rgba(53, 193, 141, .06));
+        border-top: 1px solid rgba(31, 166, 122, .2);
+        border-bottom: 1px solid rgba(31, 166, 122, .2);
+        padding: 64px 6%;
+        text-align: center
+    }
+
+    .nk-cs-cta h2 {
+        font-size: clamp(22px, 2.5vw, 32px);
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -1px;
+        margin-bottom: 12px
+    }
+
+    .nk-cs-cta p {
+        font-size: 15px;
+        color: rgba(255, 255, 255, .5);
+        max-width: 520px;
+        margin: 0 auto 28px;
+        line-height: 1.75
+    }
+
+    .nk-cs-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        color: #fff;
+        padding: 13px 32px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 6px 24px rgba(31, 166, 122, .35);
+        transition: transform .3s, box-shadow .3s
+    }
+
+    .nk-cs-cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 32px rgba(31, 166, 122, .5)
+    }
+</style>
+
+<div class="nk-cs nk-cs-cta">
+    <h2 class="nk-cs-fu">Ready to Transform Your Enterprise Operations?</h2>
+    <p class="nk-cs-fu nk-cs-d1">Discuss how NETKO can design and deliver a mission-critical platform for your
+        organization — backed by governance-driven delivery and regional expertise.</p>
+    <a href="mailto:contact@netko.co.th" class="nk-cs-cta-btn nk-cs-fu nk-cs-d2">Talk to Our Team →</a>
+</div>
+
+
+<!-- ============================================================
+     SCROLL ANIMATION SCRIPT (ใส่ใน HTML Widget สุดท้าย)
+     ============================================================ -->
+<script>
+    (function () {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) e.target.classList.add('nk-cs-on');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.nk-cs-fu').forEach(function (el) { io.observe(el); });
+    })();
+</script>

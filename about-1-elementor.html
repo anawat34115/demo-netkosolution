@@ -1,0 +1,1186 @@
+<!--
+=======================================================
+  NETKO — About Page · Elementor HTML
+  แต่ละ block = 1 HTML Widget ใน Elementor
+  ตั้งค่า Section: Width = Full Width, Padding = 0
+=======================================================
+-->
+
+
+<!-- ============================================================
+     BLOCK 0 — SHARED BASE (ใส่ใน HTML Widget แรก หรือ Additional CSS)
+     ============================================================ -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    .nk-about * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    .nk-about {
+        --green: #1FA67A;
+        --soft: #35C18D;
+        --navy: #0F1E3A;
+        --deep: #132B50;
+        --border: rgba(255, 255, 255, .07);
+        --t: .3s cubic-bezier(.4, 0, .2, 1);
+        font-family: 'Inter', sans-serif;
+    }
+
+    .nk-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 96px 6%
+    }
+
+    .nk-s-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 14px
+    }
+
+    .nk-s-tag::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        background: var(--green);
+        border-radius: 2px
+    }
+
+    .nk-about h2 {
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+        line-height: 1.2
+    }
+
+    .nk-fu {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity .65s ease, transform .65s ease
+    }
+
+    .nk-fu.nk-on {
+        opacity: 1;
+        transform: none
+    }
+
+    .nk-d1 {
+        transition-delay: .1s
+    }
+
+    .nk-d2 {
+        transition-delay: .2s
+    }
+
+    .nk-d3 {
+        transition-delay: .3s
+    }
+
+    @keyframes nk-pulse {
+
+        0%,
+        100% {
+            opacity: .6;
+            transform: scale(1)
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.1)
+        }
+    }
+
+    @keyframes nk-blink {
+
+        0%,
+        100% {
+            opacity: 1
+        }
+
+        50% {
+            opacity: .3
+        }
+    }
+</style>
+
+
+<!-- ============================================================
+     BLOCK 1 — HERO
+     ============================================================ -->
+<style>
+    .nk-hero {
+        min-height: 52vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 120px 6% 72px
+    }
+
+    .nk-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #07101f 0%, #0F1E3A 40%, #132B50 100%)
+    }
+
+    .nk-hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(31, 166, 122, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 166, 122, .06) 1px, transparent 1px);
+        background-size: 80px 80px
+    }
+
+    .nk-hero-glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(31, 166, 122, .12), transparent 65%);
+        top: -50px;
+        right: -80px;
+        animation: nk-pulse 6s ease-in-out infinite
+    }
+
+    .nk-hero-wrap {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        color: #fff
+    }
+
+    .nk-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(31, 166, 122, .1);
+        border: 1px solid rgba(31, 166, 122, .25);
+        border-radius: 100px;
+        padding: 6px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #35C18D;
+        margin-bottom: 28px
+    }
+
+    .nk-eyebrow::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #35C18D;
+        box-shadow: 0 0 10px #35C18D;
+        animation: nk-blink 2s infinite
+    }
+
+    .nk-hero h1 {
+        font-size: clamp(36px, 4.5vw, 58px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+        color: #fff
+    }
+
+    .nk-hero h1 em {
+        font-style: normal;
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text
+    }
+
+    .nk-hero-sub {
+        font-size: 16px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .55);
+        max-width: 600px
+    }
+
+    @media(max-width:700px) {
+        .nk-hero {
+            padding: 100px 5% 52px
+        }
+    }
+</style>
+
+<div class="nk-about nk-hero">
+    <div class="nk-hero-bg"></div>
+    <div class="nk-hero-grid"></div>
+    <div class="nk-hero-glow"></div>
+    <div class="nk-hero-wrap">
+        <div class="nk-eyebrow">About NETKO</div>
+        <h1>Thailand's <em>Enterprise IT</em><br>Partner — Built on Trust</h1>
+        <p class="nk-hero-sub">A governance-driven enterprise technology company, uniting expertise across Thailand,
+            Vietnam, and Japan to deliver structured digital transformation.</p>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 2 — COMPANY OVERVIEW
+     ============================================================ -->
+<style>
+    .nk-overview {
+        background: #0F1E3A
+    }
+
+    .nk-overview-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        align-items: start
+    }
+
+    .nk-overview-desc {
+        font-size: 15px;
+        line-height: 1.9;
+        color: rgba(255, 255, 255, .62);
+        margin-bottom: 24px
+    }
+
+    .nk-ov-panel {
+        background: rgba(255, 255, 255, .03);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 20px;
+        padding: 40px 36px;
+        position: relative;
+        overflow: hidden;
+        color: #fff
+    }
+
+    .nk-ov-panel::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(31, 166, 122, .15), transparent 70%);
+        border-radius: 50%
+    }
+
+    .nk-tri-flag {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 28px;
+        flex-wrap: wrap
+    }
+
+    .nk-flag-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(31, 166, 122, .08);
+        border: 1px solid rgba(31, 166, 122, .18);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff
+    }
+
+    .nk-flag-pill .nk-flag {
+        font-size: 20px
+    }
+
+    .nk-flag-div {
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, .25);
+        font-size: 18px
+    }
+
+    .nk-panel-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #1FA67A;
+        margin-bottom: 20px
+    }
+
+    .nk-panel-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .nk-panel-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0
+    }
+
+    .nk-panel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #1FA67A;
+        flex-shrink: 0;
+        margin-top: 6px;
+        box-shadow: 0 0 8px rgba(31, 166, 122, .5)
+    }
+
+    .nk-panel-text {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, .6)
+    }
+
+    .nk-panel-text strong {
+        color: #fff;
+        display: block;
+        font-size: 14px;
+        margin-bottom: 2px
+    }
+
+    @media(max-width:960px) {
+        .nk-overview-grid {
+            grid-template-columns: 1fr;
+            gap: 40px
+        }
+    }
+
+    @media(max-width:700px) {
+        .nk-inner {
+            padding: 52px 5%
+        }
+
+        .nk-ov-panel {
+            padding: 28px 22px
+        }
+    }
+</style>
+
+<div class="nk-about nk-overview">
+    <div class="nk-inner">
+        <div class="nk-overview-grid">
+            <div>
+                <div class="nk-s-tag nk-fu">Company Overview</div>
+                <h2 class="nk-fu" style="color:#fff">Who We Are</h2>
+                <p class="nk-overview-desc nk-fu nk-d1">NETKO is a Thailand-based enterprise IT services company
+                    specializing in structured IT outsourcing, enterprise software development, digital platform
+                    engineering, and AI-enabled solutions.</p>
+                <p class="nk-overview-desc nk-fu nk-d2">We operate with a governance-driven execution model designed to
+                    support regulated industries and operationally complex organizations.</p>
+                <p class="nk-overview-desc nk-fu nk-d3">NETKO operates as a strategic subsidiary of our parent
+                    organizations in Vietnam and Japan. Through this regional alliance, we integrate cross-border
+                    expertise in talent development, advanced technology capabilities, enterprise system engineering,
+                    and innovation support — enabling seamless collaboration across Thailand, Vietnam, and Japan.</p>
+            </div>
+            <div class="nk-fu nk-d2">
+                <div class="nk-ov-panel">
+                    <div class="nk-panel-label">Regional Alliance</div>
+                    <div class="nk-tri-flag">
+                        <div class="nk-flag-pill"><span class="nk-flag">🇹🇭</span> Thailand</div>
+                        <div class="nk-flag-div">+</div>
+                        <div class="nk-flag-pill"><span class="nk-flag">🇻🇳</span> Vietnam</div>
+                        <div class="nk-flag-div">+</div>
+                        <div class="nk-flag-pill"><span class="nk-flag">🇯🇵</span> Japan</div>
+                    </div>
+                    <div class="nk-panel-item">
+                        <div class="nk-panel-dot"></div>
+                        <div class="nk-panel-text"><strong>Talent Development</strong>Cross-border engineering talent,
+                            upskilling, and knowledge transfer</div>
+                    </div>
+                    <div class="nk-panel-item">
+                        <div class="nk-panel-dot"></div>
+                        <div class="nk-panel-text"><strong>Advanced Technology</strong>Access to regional R&amp;D
+                            capabilities and specialized expertise</div>
+                    </div>
+                    <div class="nk-panel-item">
+                        <div class="nk-panel-dot"></div>
+                        <div class="nk-panel-text"><strong>Enterprise Engineering</strong>International-grade system
+                            architecture and delivery standards</div>
+                    </div>
+                    <div class="nk-panel-item">
+                        <div class="nk-panel-dot"></div>
+                        <div class="nk-panel-text"><strong>Innovation Support</strong>Scalable solutions aligned with
+                            global enterprise standards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 3 — NAME MEANING
+     ============================================================ -->
+<style>
+    .nk-name {
+        background: #132B50;
+        position: relative
+    }
+
+    .nk-name::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(53, 193, 141, .3), transparent)
+    }
+
+    .nk-name-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 48px
+    }
+
+    .nk-kanji-card {
+        background: rgba(255, 255, 255, .02);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 16px;
+        padding: 40px 36px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color .3s, transform .3s, background .3s;
+        color: #fff
+    }
+
+    .nk-kanji-card::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #1FA67A, #35C18D);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .3s
+    }
+
+    .nk-kanji-card:hover {
+        border-color: rgba(53, 193, 141, .2);
+        background: rgba(31, 166, 122, .03);
+        transform: translateY(-4px)
+    }
+
+    .nk-kanji-card:hover::before {
+        transform: scaleX(1)
+    }
+
+    .nk-kanji-jp {
+        font-size: 52px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 8px;
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text
+    }
+
+    .nk-kanji-roman {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, .35);
+        margin-bottom: 20px
+    }
+
+    .nk-kanji-meaning {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 8px;
+        line-height: 1.2
+    }
+
+    .nk-kanji-desc {
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, .5)
+    }
+
+    .nk-name-principle {
+        margin-top: 48px;
+        text-align: center;
+        padding: 48px 40px;
+        background: rgba(31, 166, 122, .05);
+        border: 1px solid rgba(31, 166, 122, .15);
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        color: #fff
+    }
+
+    .nk-name-principle::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 50% 70% at 50% 50%, rgba(31, 166, 122, .06), transparent 70%)
+    }
+
+    .nk-principle-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #1FA67A;
+        margin-bottom: 20px;
+        position: relative
+    }
+
+    .nk-principle-text {
+        font-size: clamp(20px, 2.5vw, 30px);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.3;
+        letter-spacing: -.5px;
+        position: relative
+    }
+
+    .nk-principle-text em {
+        font-style: normal;
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text
+    }
+
+    @media(max-width:960px) {
+        .nk-name-grid {
+            grid-template-columns: 1fr;
+            gap: 24px
+        }
+
+        .nk-name-principle {
+            padding: 36px 28px
+        }
+    }
+
+    @media(max-width:700px) {
+        .nk-kanji-card {
+            padding: 28px 24px
+        }
+
+        .nk-name-principle {
+            padding: 28px 20px
+        }
+    }
+</style>
+
+<div class="nk-about nk-name">
+    <div class="nk-inner">
+        <div class="nk-s-tag nk-fu">Our Identity</div>
+        <h2 class="nk-fu" style="color:#fff">The Meaning Behind NETKO</h2>
+        <p class="nk-fu" style="font-size:15px;line-height:1.8;color:rgba(255,255,255,.55);max-width:640px">Derived from
+            two Japanese words that reflect the core philosophy driving every engagement we undertake.</p>
+        <div class="nk-name-grid">
+            <div class="nk-kanji-card nk-fu nk-d1">
+                <div class="nk-kanji-jp">熱心</div>
+                <div class="nk-kanji-roman">Nesshin</div>
+                <div class="nk-kanji-meaning">Enthusiasm</div>
+                <p class="nk-kanji-desc">Unwavering dedication, wholehearted commitment, and the relentless drive to go
+                    beyond what is expected — every time.</p>
+            </div>
+            <div class="nk-kanji-card nk-fu nk-d2">
+                <div class="nk-kanji-jp">効果</div>
+                <div class="nk-kanji-roman">Kōka</div>
+                <div class="nk-kanji-meaning">Effect</div>
+                <p class="nk-kanji-desc">Delivering outcomes that create measurable, lasting value — not just outputs,
+                    but genuine impact that transforms organizations.</p>
+            </div>
+        </div>
+        <div class="nk-name-principle nk-fu">
+            <div class="nk-principle-label">Guiding Principle</div>
+            <div class="nk-principle-text">"Becoming Your <em>Long-Term Success</em> Partner"</div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 4 — VISION
+     ============================================================ -->
+<style>
+    .nk-vision {
+        background: #0F1E3A
+    }
+
+    .nk-vision-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 96px 6%;
+        text-align: center
+    }
+
+    .nk-vision-stag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: #1FA67A;
+        margin-bottom: 14px
+    }
+
+    .nk-vision-stag::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        background: #1FA67A;
+        border-radius: 2px
+    }
+
+    .nk-vision-quote {
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 600;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .75);
+        position: relative;
+        padding: 40px 0
+    }
+
+    .nk-vision-quote::before,
+    .nk-vision-quote::after {
+        content: '"';
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1;
+        color: rgba(31, 166, 122, .15);
+        display: block
+    }
+
+    .nk-vision-quote::before {
+        margin-bottom: -30px
+    }
+
+    .nk-vision-quote::after {
+        content: '"';
+        margin-top: -20px
+    }
+
+    .nk-vision-hi {
+        background: linear-gradient(135deg, #1FA67A, #35C18D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800
+    }
+
+    @media(max-width:700px) {
+        .nk-vision-inner {
+            padding: 52px 5%
+        }
+    }
+</style>
+
+<div class="nk-about nk-vision">
+    <div class="nk-vision-inner nk-fu">
+        <div class="nk-vision-stag">Our Vision</div>
+        <h2 style="color:#fff;text-align:center;margin-bottom:0">Where We Are Headed</h2>
+        <div class="nk-vision-quote">
+            To become Thailand's most <span class="nk-vision-hi">trusted enterprise technology partner</span> —
+            empowering intelligent, scalable, and future-ready organizations through structured digital
+            transformation and advanced innovation.
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 5 — MISSION
+     ============================================================ -->
+<style>
+    .nk-mission {
+        background: #F4F6F9
+    }
+
+    .nk-mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 48px
+    }
+
+    .nk-mission-item {
+        background: #fff;
+        border: 1px solid rgba(15, 30, 58, .08);
+        border-radius: 16px;
+        padding: 36px 32px;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        transition: box-shadow .3s, transform .3s, border-color .3s
+    }
+
+    .nk-mission-item:hover {
+        box-shadow: 0 16px 48px rgba(15, 30, 58, .1);
+        transform: translateY(-4px);
+        border-color: rgba(31, 166, 122, .2)
+    }
+
+    .nk-mission-num {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: rgba(31, 166, 122, .5);
+        flex-shrink: 0;
+        padding-top: 3px
+    }
+
+    .nk-mission-text {
+        font-size: 14.5px;
+        line-height: 1.75;
+        color: rgba(15, 30, 58, .7);
+        font-weight: 500
+    }
+
+    .nk-mission-text strong {
+        color: #0F1E3A;
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px
+    }
+
+    @media(max-width:960px) {
+        .nk-mission-grid {
+            grid-template-columns: 1fr;
+            gap: 16px
+        }
+    }
+
+    @media(max-width:700px) {
+        .nk-mission-item {
+            padding: 24px 20px
+        }
+    }
+</style>
+
+<div class="nk-about nk-mission">
+    <div class="nk-inner">
+        <div class="nk-s-tag nk-fu">Our Mission</div>
+        <h2 class="nk-fu" style="color:#0F1E3A">What We Are Here to Do</h2>
+        <div class="nk-mission-grid">
+            <div class="nk-mission-item nk-fu nk-d1">
+                <div class="nk-mission-num">01</div>
+                <div class="nk-mission-text"><strong>Resilient Technology Foundations</strong>Build future-ready
+                    technology foundations for mission-critical enterprises that withstand complexity and scale with
+                    confidence.</div>
+            </div>
+            <div class="nk-mission-item nk-fu nk-d2">
+                <div class="nk-mission-num">02</div>
+                <div class="nk-mission-text"><strong>Intelligent Systems Integration</strong>Integrate intelligent
+                    systems, data-driven insights, and automation into core business operations for measurable
+                    performance gains.</div>
+            </div>
+            <div class="nk-mission-item nk-fu nk-d1">
+                <div class="nk-mission-num">03</div>
+                <div class="nk-mission-text"><strong>Regional Expertise Bridge</strong>Bridge regional expertise across
+                    Thailand, Vietnam, and Japan to deliver world-class engineering standards and structured delivery.
+                </div>
+            </div>
+            <div class="nk-mission-item nk-fu nk-d2">
+                <div class="nk-mission-num">04</div>
+                <div class="nk-mission-text"><strong>Sustainable Digital Transformation</strong>Drive sustainable
+                    digital transformation through disciplined execution, continuous improvement, and purposeful
+                    innovation.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 6 — CORE VALUES (New Design: Bento Asymmetric Grid)
+     ============================================================ -->
+<style>
+    .nk-values {
+        background: #0F1E3A;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nk-values::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(53, 193, 141, .3), transparent);
+    }
+
+    /* Ghost watermark text */
+    .nk-values-ghost {
+        position: absolute;
+        bottom: -30px;
+        right: -20px;
+        font-size: clamp(100px, 18vw, 220px);
+        font-weight: 900;
+        letter-spacing: -8px;
+        line-height: 1;
+        background: linear-gradient(135deg, rgba(31, 166, 122, .06), rgba(53, 193, 141, .03));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    /* Header row: left label + right subtitle */
+    .nk-values-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        margin-bottom: 52px;
+        flex-wrap: wrap;
+    }
+
+    .nk-values-header-sub {
+        font-size: 14px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .45);
+        max-width: 400px;
+        text-align: right;
+    }
+
+    /* Bento grid */
+    .nk-bento {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 16px;
+    }
+
+    /* Base card */
+    .nk-bcard {
+        background: rgba(255, 255, 255, .03);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 20px;
+        padding: 36px 32px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color .35s, transform .35s, background .35s;
+        color: #fff;
+    }
+
+    .nk-bcard:hover {
+        border-color: rgba(53, 193, 141, .22);
+        background: rgba(31, 166, 122, .04);
+        transform: translateY(-4px);
+    }
+
+    /* Accent line on hover */
+    .nk-bcard::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #1FA67A, #35C18D);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .35s;
+    }
+
+    .nk-bcard:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* Hero card — spans 2 rows */
+    .nk-bcard-hero {
+        grid-row: 1 / 3;
+        background: linear-gradient(145deg, rgba(31, 166, 122, .08) 0%, rgba(19, 43, 80, .6) 60%);
+        border-color: rgba(31, 166, 122, .15);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 340px;
+    }
+
+    .nk-bcard-hero::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(53, 193, 141, .12), transparent 65%);
+        border-radius: 50%;
+    }
+
+    /* Number badge */
+    .nk-bnum {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        color: rgba(53, 193, 141, .6);
+        margin-bottom: 28px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Icon */
+    .nk-bicon {
+        font-size: 32px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .nk-bcard-hero .nk-bicon {
+        font-size: 44px;
+        margin-bottom: 24px;
+    }
+
+    /* Title */
+    .nk-btitle {
+        font-size: 18px;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.3;
+        margin-bottom: 12px;
+    }
+
+    .nk-bcard-hero .nk-btitle {
+        font-size: clamp(20px, 2vw, 26px);
+        margin-bottom: 16px;
+    }
+
+    /* Desc */
+    .nk-bdesc {
+        font-size: 13.5px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .5);
+    }
+
+    .nk-bcard-hero .nk-bdesc {
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, .6);
+    }
+
+    /* Tag pill inside hero card */
+    .nk-bcard-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(31, 166, 122, .12);
+        border: 1px solid rgba(31, 166, 122, .22);
+        border-radius: 100px;
+        padding: 6px 14px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #35C18D;
+        margin-top: 28px;
+        width: fit-content;
+    }
+
+    .nk-bcard-tag::before {
+        content: '';
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #35C18D;
+        box-shadow: 0 0 8px #35C18D;
+    }
+
+    /* Accent card (Regional DNA) — full-width last row */
+    .nk-bcard-accent {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, rgba(31, 166, 122, .08), rgba(53, 193, 141, .04));
+        border-color: rgba(31, 166, 122, .18);
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 28px 36px;
+        flex-wrap: wrap;
+    }
+
+    .nk-bcard-accent:hover {
+        transform: none;
+        background: linear-gradient(135deg, rgba(31, 166, 122, .12), rgba(53, 193, 141, .07));
+    }
+
+    .nk-accent-flags {
+        font-size: 28px;
+        letter-spacing: 4px;
+        flex-shrink: 0;
+    }
+
+    .nk-accent-body {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .nk-accent-body .nk-btitle {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .nk-accent-body .nk-bdesc {
+        font-size: 13px;
+    }
+
+    .nk-accent-quote {
+        font-size: 13px;
+        font-style: italic;
+        color: rgba(53, 193, 141, .7);
+        border-left: 2px solid rgba(53, 193, 141, .3);
+        padding-left: 16px;
+        max-width: 280px;
+        line-height: 1.65;
+        flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media(max-width:960px) {
+        .nk-bento {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .nk-bcard-hero {
+            grid-row: auto;
+            min-height: auto;
+        }
+
+        .nk-bcard-accent {
+            gap: 24px;
+        }
+
+        .nk-accent-quote {
+            display: none;
+        }
+
+        .nk-values-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nk-values-header-sub {
+            text-align: left;
+        }
+    }
+
+    @media(max-width:640px) {
+        .nk-bento {
+            grid-template-columns: 1fr;
+        }
+
+        .nk-bcard-accent {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .nk-bcard {
+            padding: 28px 24px;
+        }
+    }
+</style>
+
+<div class="nk-about nk-values">
+    <div class="nk-values-ghost">Values</div>
+    <div class="nk-inner">
+
+        <!-- Header -->
+        <div class="nk-values-header">
+            <div>
+                <div class="nk-s-tag nk-fu">Our Values</div>
+                <h2 class="nk-fu" style="color:#fff;margin-bottom:0">Core Values That Guide Us</h2>
+            </div>
+            <p class="nk-values-header-sub nk-fu nk-d1">The principles that shape our culture, define our decisions, and
+                drive every client relationship we build.</p>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="nk-bento">
+
+            <!-- HERO CARD: Intelligent & Structured Execution -->
+            <div class="nk-bcard nk-bcard-hero nk-fu nk-d1">
+                <div>
+                    <div class="nk-bnum">01</div>
+                    <span class="nk-bicon">⚙️</span>
+                    <div class="nk-btitle">Intelligent &amp; Structured Execution</div>
+                    <p class="nk-bdesc">Delivering with precision, governance, and measurable outcomes — every project,
+                        every time. We don't just complete tasks, we ensure every engagement is structured for long-term
+                        success.</p>
+                    <div class="nk-bcard-tag">Core Principle</div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="nk-bcard nk-fu nk-d1">
+                <div class="nk-bnum">02</div>
+                <span class="nk-bicon">🤝</span>
+                <div class="nk-btitle">Enduring Partnership Mindset</div>
+                <p class="nk-bdesc">Building trust-based, long-term relationships that grow sustainably alongside our
+                    clients.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="nk-bcard nk-fu nk-d2">
+                <div class="nk-bnum">03</div>
+                <span class="nk-bicon">🛡️</span>
+                <div class="nk-btitle">Integrity-Driven Governance</div>
+                <p class="nk-bdesc">Operating with transparency, compliance awareness, and full ethical responsibility.
+                </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="nk-bcard nk-fu nk-d2">
+                <div class="nk-bnum">04</div>
+                <span class="nk-bicon">💡</span>
+                <div class="nk-btitle">Purposeful &amp; Practical Innovation</div>
+                <p class="nk-bdesc">Transforming ideas into scalable, real-world enterprise solutions that create
+                    lasting value.</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="nk-bcard nk-fu nk-d3">
+                <div class="nk-bnum">05</div>
+                <span class="nk-bicon">🔄</span>
+                <div class="nk-btitle">Continuous Evolution</div>
+                <p class="nk-bdesc">Embracing Kaizen — a learning culture and continuous advancement in technology and
+                    process.</p>
+            </div>
+
+            <!-- Card 6 — Full-width Regional DNA accent bar -->
+            <div class="nk-bcard nk-bcard-accent nk-fu nk-d1">
+                <div class="nk-accent-flags">🇯🇵🇹🇭🇻🇳</div>
+                <div class="nk-accent-body">
+                    <div class="nk-btitle">06 &nbsp;·&nbsp; Regional DNA</div>
+                    <p class="nk-bdesc">Rooted in Japanese discipline, Thai operational insight, and regional
+                        collaboration that elevates every delivery.</p>
+                </div>
+                <p class="nk-accent-quote">"Three nations. One standard of excellence."</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ============================================================
+     BLOCK 7 — SCROLL ANIMATION SCRIPT
+     ใส่ใน HTML Widget สุดท้าย หรือ Elementor > Custom JS
+     ============================================================ -->
+<script>
+    (function () {
+        var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) x.target.classList.add('nk-on') }) }, { threshold: .12 });
+        document.querySelectorAll('.nk-fu').forEach(function (el) { io.observe(el) });
+    })();
+</script>
